@@ -10,7 +10,7 @@
 html {
   scroll-behavior: smooth;
   font-size: var(--spacing);
-  background: #ecfce6;
+  background: var(--page-background, #ecfce6);
 }
 
 body {

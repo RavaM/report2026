@@ -145,6 +145,10 @@ export interface Page {
   id: number;
   title: string;
   layout: (HeroBlock | IntroBlock | ProjectsListBlock | OutroBlock)[];
+  /**
+   * Leave empty to use #5043FC.
+   */
+  backgroundColor?: string | null;
   meta?: {
     title?: string | null;
     /**
@@ -169,6 +173,14 @@ export interface Page {
  */
 export interface HeroBlock {
   text?: string | null;
+  /**
+   * Leave empty to use #BFEBFD.
+   */
+  yearColorStart?: string | null;
+  /**
+   * Leave empty to use #D3CFFD.
+   */
+  yearColorEnd?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -717,6 +729,7 @@ export interface PagesSelect<T extends boolean = true> {
         projectsList?: T | ProjectsListBlockSelect<T>;
         outro?: T | OutroBlockSelect<T>;
       };
+  backgroundColor?: T;
   meta?:
     | T
     | {
@@ -737,6 +750,8 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface HeroBlockSelect<T extends boolean = true> {
   text?: T;
+  yearColorStart?: T;
+  yearColorEnd?: T;
   id?: T;
   blockName?: T;
 }

@@ -1,5 +1,6 @@
 import * as vercelBlob from './20261008_120000_vercel_blob'
 import * as videoThumbnails from './20261008_140000_video_thumbnails'
+import * as pageAppearance from './20261130_100000_page_appearance'
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: videoThumbnails.up,
     down: videoThumbnails.down,
     name: '20261008_140000_video_thumbnails',
+  },
+  {
+    up: pageAppearance.up,
+    down: pageAppearance.down,
+    name: '20261130_100000_page_appearance',
   },
 ]

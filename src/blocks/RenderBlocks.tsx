@@ -8,16 +8,21 @@ import Outro from '@/blocks/Outro/Component'
 type Props = {
   blocks: Page['layout']
   contentClassName?: string
+  backgroundColor?: Page['backgroundColor']
 }
 
-export const RenderBlocks = ({ blocks, contentClassName }: Props) => {
+export const RenderBlocks = ({ blocks, contentClassName, backgroundColor }: Props) => {
   return (blocks ?? []).map((block, index) => {
     const key = block.id ?? index
     if (block.blockType === 'hero') return <Hero key={key} {...block} />
     if (block.blockType === 'outro') return <Outro key={key} {...block} />
     if (block.blockType === 'projectsList') {
       return (
-        <BackgroundBoundary key={key} className={contentClassName}>
+        <BackgroundBoundary
+          key={key}
+          className={contentClassName}
+          backgroundColor={backgroundColor}
+        >
           <RenderContentBlock block={block} />
         </BackgroundBoundary>
       )

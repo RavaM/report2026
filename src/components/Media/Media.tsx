@@ -3,6 +3,7 @@ import styles from './Media.module.scss'
 import classnames from 'classnames'
 import { useInView } from 'react-intersection-observer'
 import { useState } from 'react'
+import Image from 'next/image'
 
 type MediaProps = {
   url: string
@@ -68,7 +69,9 @@ export default function Media({ url, alt, className, type, width, height }: Medi
       style={{ aspectRatio: `${width}/${height}` }}
       ref={ref}
     >
-      {inView && <img src={url} alt={alt} onLoad={() => setIsLoaded(true)} />}
+      {inView && (
+        <Image src={url} alt={alt} width={width} height={height} onLoad={() => setIsLoaded(true)} />
+      )}
     </span>
   )
 }

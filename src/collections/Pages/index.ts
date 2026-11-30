@@ -7,6 +7,7 @@ import { Intro } from '@/blocks/Intro/config'
 import { ProjectsList } from '@/blocks/ProjectsList/config'
 import { Outro } from '@/blocks/Outro/config'
 import { slugField } from 'payload'
+import { colorField } from '@/fields/color'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
@@ -74,6 +75,16 @@ export const Pages: CollectionConfig<'pages'> = {
             },
           ],
           label: 'Content',
+        },
+        {
+          label: 'Appearance',
+          fields: [
+            colorField({
+              name: 'backgroundColor',
+              label: 'Page background color',
+              defaultValue: '#5043FC',
+            }),
+          ],
         },
         {
           name: 'meta',

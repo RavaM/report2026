@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
     ],
     qualities: [100],
     remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'ezsxmnedhyiz4dqs.public.blob.vercel-storage.com',
+      },
       ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
         const url = new URL(item)
 

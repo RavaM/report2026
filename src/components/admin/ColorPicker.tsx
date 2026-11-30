@@ -1,6 +1,6 @@
 'use client'
 
-import { FieldLabel, useField } from '@payloadcms/ui'
+import { FieldDescription, FieldLabel, useField } from '@payloadcms/ui'
 import type { TextFieldClientComponent } from 'payload'
 
 const ColorPicker: TextFieldClientComponent = ({ field, path, readOnly }) => {
@@ -37,6 +37,7 @@ const ColorPicker: TextFieldClientComponent = ({ field, path, readOnly }) => {
         />
       </div>
 
+      <FieldDescription path={path} description={field.admin?.description} />
       {showError && <p role="alert">{errorMessage}</p>}
     </div>
   )

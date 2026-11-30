@@ -14,6 +14,14 @@ The homepage uses `src/app/(frontend)/[slug]/page.tsx`. It renders the layout of
 
 Add Hero, Intro, Projects List, and Outro blocks to the `home` page layout in the admin panel and publish it. Projects List displays all published projects in creation order, including their populated services, buttons, galleries, quotes, statistics, and spoiler media. Outro is placed through the page layout and exposes its greeting, signature, team media, contact button, footer links, and copyright in the CMS. Hero and Outro render without the content padding.
 
+In **Pages → Appearance**, set **Page background color** to control the background
+before and after the projects. In each **Hero** block, set **Year gradient start
+color** and **Year gradient end color** to change the year artwork; use the same
+color in both fields for a solid fill. All three fields support the existing color
+picker and six-digit HEX input. Empty fields preserve the original colors
+(`#5043FC` for the page, `#BFEBFD` → `#D3CFFD` for the year). Changes follow the
+page's draft, preview, and publish workflow. Project backgrounds remain independent.
+
 The previous hardcoded page is preserved unchanged in `src/app/(frontend)/[slug]/home.fallback.tsx` for reference. It is not imported by the active page route.
 
 ## CMS structure
@@ -66,6 +74,11 @@ Integration tests require the configured database. End-to-end tests require the 
 ## PostgreSQL migrations
 
 Development uses the PostgreSQL adapter's schema push behavior. Use a local development database for schema changes.
+
+The additive `20261130_100000_page_appearance` migration adds the page and Hero
+colors to both published and version tables. Run it against the intended deployment
+database before starting the updated application. Existing rows receive the original
+colors; the migration does not change other content.
 
 For production schema changes, create and review a migration:
 

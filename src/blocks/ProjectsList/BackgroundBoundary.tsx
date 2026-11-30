@@ -6,9 +6,10 @@ import { useInView } from 'react-intersection-observer'
 type Props = {
   children: ReactNode
   className?: string
+  backgroundColor?: string | null
 }
 
-export const BackgroundBoundary = ({ children, className }: Props) => {
+export const BackgroundBoundary = ({ children, className, backgroundColor }: Props) => {
   const { ref, inView } = useInView({
     rootMargin: '-50% 0% -50% 0%',
   })
@@ -20,7 +21,7 @@ export const BackgroundBoundary = ({ children, className }: Props) => {
     let colorFrame: number | undefined
     const paintFrame = requestAnimationFrame(() => {
       colorFrame = requestAnimationFrame(() => {
-        document.body.style.backgroundColor = '#5043FC'
+        document.body.style.backgroundColor = backgroundColor || '#5043FC'
       })
     })
 
@@ -28,7 +29,7 @@ export const BackgroundBoundary = ({ children, className }: Props) => {
       cancelAnimationFrame(paintFrame)
       if (colorFrame !== undefined) cancelAnimationFrame(colorFrame)
     }
-  }, [inView])
+  }, [inView, backgroundColor])
 
   return (
     <div ref={ref} className={className}>

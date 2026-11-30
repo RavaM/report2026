@@ -34,10 +34,14 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   return (
     <article className="pt-16 pb-24">
-      <PageClient />
+      <PageClient backgroundColor={page.backgroundColor} />
       {draft && <LivePreviewListener />}
       <main id="main-content">
-        <RenderBlocks blocks={page.layout} contentClassName={styles.body} />
+        <RenderBlocks
+          blocks={page.layout}
+          contentClassName={styles.body}
+          backgroundColor={page.backgroundColor}
+        />
       </main>
     </article>
   )
