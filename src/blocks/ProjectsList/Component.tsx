@@ -17,7 +17,7 @@ export const ProjectsList = async (_props: ProjectsListBlock) => {
       depth: 1,
       limit: 100,
       page,
-      sort: 'createdAt',
+      sort: '_order',
       draft: false,
       overrideAccess: false,
       where: { _status: { equals: 'published' } },

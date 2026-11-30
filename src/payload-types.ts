@@ -406,6 +406,7 @@ export interface FolderInterface {
  */
 export interface Project {
   id: number;
+  _order?: string | null;
   title: string;
   description?: {
     root: {
@@ -905,6 +906,7 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   description?: T;
   services?: T;

@@ -7,6 +7,7 @@ import { revalidateProject, revalidateProjectDelete } from './hooks/revalidatePr
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
+  orderable: true,
   access: {
     create: authenticated,
     delete: authenticated,

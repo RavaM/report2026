@@ -1,6 +1,7 @@
 import * as vercelBlob from './20261008_120000_vercel_blob'
 import * as videoThumbnails from './20261008_140000_video_thumbnails'
 import * as pageAppearance from './20261130_100000_page_appearance'
+import * as projectsOrdering from './20261130_104000_projects_ordering'
 
 export const migrations = [
   {
@@ -17,5 +18,10 @@ export const migrations = [
     up: pageAppearance.up,
     down: pageAppearance.down,
     name: '20261130_100000_page_appearance',
+  },
+  {
+    up: projectsOrdering.up,
+    down: projectsOrdering.down,
+    name: '20261130_104000_projects_ordering',
   },
 ]

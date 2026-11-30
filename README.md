@@ -12,7 +12,7 @@ A Next.js website with Payload CMS and PostgreSQL, based on the Payload Website 
 
 The homepage uses `src/app/(frontend)/[slug]/page.tsx`. It renders the layout of the published `home` page. Other page slugs use the same template and render their own layout. Missing pages return a 404. Content is managed manually in the admin panel.
 
-Add Hero, Intro, Projects List, and Outro blocks to the `home` page layout in the admin panel and publish it. Projects List displays all published projects in creation order, including their populated services, buttons, galleries, quotes, statistics, and spoiler media. Outro is placed through the page layout and exposes its greeting, signature, team media, contact button, footer links, and copyright in the CMS. Hero and Outro render without the content padding.
+Add Hero, Intro, Projects List, and Outro blocks to the `home` page layout in the admin panel and publish it. Projects List displays all published projects in the order set by dragging items in the Projects admin list, including their populated services, buttons, galleries, quotes, statistics, and spoiler media. The projects ordering migration initializes existing items by creation date. Outro is placed through the page layout and exposes its greeting, signature, team media, contact button, footer links, and copyright in the CMS. Hero and Outro render without the content padding.
 
 In **Pages → Appearance**, set **Page background color** to control the background
 before and after the projects. In each **Hero** block, set **Year gradient start
@@ -79,6 +79,11 @@ The additive `20261130_100000_page_appearance` migration adds the page and Hero
 colors to both published and version tables. Run it against the intended deployment
 database before starting the updated application. Existing rows receive the original
 colors; the migration does not change other content.
+
+The additive `20261130_104000_projects_ordering` migration adds Payload's
+fractional-order fields for projects and seeds their initial order by creation date.
+Run it against the intended deployment database before starting the updated
+application.
 
 For production schema changes, create and review a migration:
 

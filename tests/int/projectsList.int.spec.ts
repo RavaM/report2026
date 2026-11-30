@@ -42,7 +42,7 @@ describe('ProjectsList', () => {
       collection: 'projects',
       depth: 1,
       page: 1,
-      sort: 'createdAt',
+      sort: '_order',
       draft: false,
       overrideAccess: false,
       where: { _status: { equals: 'published' } },
