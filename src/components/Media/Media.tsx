@@ -38,8 +38,12 @@ export default function Media({ url, alt, className, type, width, height }: Medi
 
     return (
       <span
-        className={classnames(styles.media, { [styles.view]: isLoaded && inView }, className)}
-        style={{ aspectRatio: `${width}/${height}` }}
+        className={classnames(
+          styles.media,
+          styles.video,
+          { [styles.view]: isLoaded && inView },
+          className,
+        )}
         ref={ref}
       >
         <video

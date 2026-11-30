@@ -27,3 +27,20 @@
     }
   }
 }
+
+span.media.video {
+  width: 100%;
+  height: auto;
+
+  video {
+    position: static;
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+    transform: none;
+  }
+
+  &.view video {
+    transform: none;
+  }
+}
