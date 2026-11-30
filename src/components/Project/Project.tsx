@@ -161,7 +161,13 @@ export default function Project({
           </div>
           <div className={styles.gallery}>
             {gallery.map((image, index) => (
-              <Media className={styles.image} key={index} {...image} alt={title} />
+              <Media
+                className={styles.image}
+                key={index}
+                {...image}
+                alt={title}
+                preserveVideoAspectRatioOnDesktop
+              />
             ))}
             {galleryCaption && <p className={styles.galleryCaption}>{galleryCaption}</p>}
           </div>

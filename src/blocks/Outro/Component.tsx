@@ -11,6 +11,8 @@ import { motion } from 'framer-motion'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import { Autoplay } from 'swiper/modules'
+import type { Swiper as SwiperInstance } from 'swiper'
+import { observeSlideSizes } from './observeSlideSizes'
 
 type CarouselMedia = {
   id: number | string
@@ -54,6 +56,12 @@ export default function Outro({
     [gallery],
   )
   const [images, setImages] = useState<CarouselMedia[]>([])
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null)
+
+  useEffect(() => {
+    if (!swiper || swiper.destroyed) return
+    return observeSlideSizes(swiper)
+  }, [swiper, images])
 
   useEffect(() => {
     const media = [...originalMedia]
@@ -198,6 +206,7 @@ export default function Outro({
           {images.length > 0 && (
             <div className={styles.carousel} aria-label="Carosello di foto del team">
               <Swiper
+                onSwiper={setSwiper}
                 modules={[Autoplay]}
                 spaceBetween={0}
                 loop={images.length > 1}

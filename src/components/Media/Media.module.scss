@@ -16,7 +16,9 @@
     object-fit: cover;
     transform: scale(1.05);
     opacity: 0;
-    transition: transform 2s ease, opacity 0.6s ease;
+    transition:
+      transform 2s ease,
+      opacity 0.6s ease;
   }
   &.view {
     img,
@@ -28,19 +30,28 @@
   }
 }
 
-span.media.video {
-  width: 100%;
-  height: auto;
+.video {
+  aspect-ratio: var(--media-aspect-ratio);
 
   video {
-    position: static;
-    width: 100%;
-    height: auto;
-    object-fit: initial;
+    object-fit: contain;
     transform: none;
   }
 
   &.view video {
     transform: none;
+  }
+}
+
+.preserveVideoAspectRatioOnDesktop {
+  @include mixins.laptop() {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+
+    video {
+      position: static;
+      height: auto;
+    }
   }
 }

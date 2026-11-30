@@ -2,7 +2,7 @@
 import styles from './Media.module.scss'
 import classnames from 'classnames'
 import { useInView } from 'react-intersection-observer'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import Image from 'next/image'
 
 type MediaProps = {
@@ -12,14 +12,24 @@ type MediaProps = {
   type: 'image' | 'video'
   width: number
   height: number
+  preserveVideoAspectRatioOnDesktop?: boolean
 }
 
-export default function Media({ url, alt, className, type, width, height }: MediaProps) {
+export default function Media({
+  url,
+  alt,
+  className,
+  type,
+  width,
+  height,
+  preserveVideoAspectRatioOnDesktop = false,
+}: MediaProps) {
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   })
   const [isLoaded, setIsLoaded] = useState(false)
+  const [videoAspectRatio, setVideoAspectRatio] = useState<string>()
 
   if (type === 'video') {
     const srcProperties = {
@@ -41,9 +51,13 @@ export default function Media({ url, alt, className, type, width, height }: Medi
         className={classnames(
           styles.media,
           styles.video,
-          { [styles.view]: isLoaded && inView },
+          {
+            [styles.view]: isLoaded && inView,
+            [styles.preserveVideoAspectRatioOnDesktop]: preserveVideoAspectRatioOnDesktop,
+          },
           className,
         )}
+        style={{ '--media-aspect-ratio': videoAspectRatio ?? `${width}/${height}` } as CSSProperties}
         ref={ref}
       >
         <video
@@ -55,6 +69,11 @@ export default function Media({ url, alt, className, type, width, height }: Medi
           webkit-playsinline="true"
           loop
           preload="auto"
+          onLoadedMetadata={({ currentTarget }) => {
+            if (currentTarget.videoWidth > 0 && currentTarget.videoHeight > 0) {
+              setVideoAspectRatio(`${currentTarget.videoWidth}/${currentTarget.videoHeight}`)
+            }
+          }}
           onLoadedData={handleVideoLoad}
           onCanPlay={(e) => {
             // Forza il play anche su canPlay per iOS
