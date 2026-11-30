@@ -102,6 +102,32 @@ describe('ProjectsList', () => {
     })
   })
 
+  it('maps the spoiler pill only when enabled and uses a default label when empty', () => {
+    expect(
+      projectToProps({
+        ...project(1),
+        spoilerShowPill: true,
+        spoilerPillText: '  ',
+      }).spoilerPillText,
+    ).toBe('SPOILER 2026')
+
+    expect(
+      projectToProps({
+        ...project(1),
+        spoilerShowPill: true,
+        spoilerPillText: 'Coming soon',
+      }).spoilerPillText,
+    ).toBe('Coming soon')
+
+    expect(
+      projectToProps({
+        ...project(1),
+        spoilerShowPill: false,
+        spoilerPillText: 'Hidden',
+      }).spoilerPillText,
+    ).toBeUndefined()
+  })
+
   it('revalidates every page when a published project is unpublished', () => {
     const doc = { ...project(1), _status: 'draft' as const }
     revalidateProject({ doc, previousDoc: project(1), req: { context: {} } } as Parameters<

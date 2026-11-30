@@ -46,7 +46,7 @@ export type ProjectProps = Pick<PayloadProject, 'title' | 'color' | 'textColor' 
   gallery?: ProjectMedia[]
   galleryCaption?: React.ReactNode
   serviceColor?: string
-  is2026?: boolean
+  spoilerPillText?: string
   isContinue?: boolean
   isLight?: boolean
 }
@@ -74,9 +74,9 @@ export default function Project({
   numbers,
   quote,
   spoiler,
+  spoilerPillText,
   color,
   textColor,
-  is2026,
   isContinue,
   isLight,
 }: ProjectProps) {
@@ -99,8 +99,13 @@ export default function Project({
       <div className={styles.box}>
         <div className={styles.wrap}>
           <div className={styles.content}>
-            {is2026 && (
-              <SpoilerAlert className={styles.spoilerAlert} bgColor={color} textColor={textColor} />
+            {spoilerPillText && (
+              <SpoilerAlert
+                className={styles.spoilerAlert}
+                bgColor={color}
+                textColor={textColor}
+                text={spoilerPillText}
+              />
             )}
             <Heading
               weight={2}

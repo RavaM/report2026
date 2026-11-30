@@ -12,9 +12,17 @@ type SpoilerAlertProps = {
   className?: string
   bgColor?: string
   textColor?: string
+  text?: string
 }
 
-export default function SpoilerAlert({ className, bgColor, textColor }: SpoilerAlertProps) {
+export default function SpoilerAlert({
+  className,
+  bgColor,
+  textColor,
+  text = 'SPOILER 2026',
+}: SpoilerAlertProps) {
+  const marqueeText = Array.from({ length: 8 }, () => text).join(' • ')
+
   return (
     <div
       className={classnames(styles.object, className)}
@@ -26,8 +34,7 @@ export default function SpoilerAlert({ className, bgColor, textColor }: SpoilerA
       }
     >
       <Marquee direction="left" speed={30} pauseOnHover={true} gradient={false}>
-        {` `} SPOILER 2026 • SPOILER 2026 • SPOILER 2026 • SPOILER 2026 • SPOILER 2026 • SPOILER
-        2026 • {` `} SPOILER 2026 • SPOILER 2026 • {` `}
+        {` ${marqueeText} • `}
       </Marquee>
     </div>
   )

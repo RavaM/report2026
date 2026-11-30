@@ -407,6 +407,14 @@ export interface FolderInterface {
 export interface Project {
   id: number;
   _order?: string | null;
+  /**
+   * Display the animated pill above this project.
+   */
+  spoilerShowPill?: boolean | null;
+  /**
+   * This text repeats across the pill.
+   */
+  spoilerPillText?: string | null;
   title: string;
   description?: {
     root: {
@@ -468,7 +476,7 @@ export interface Project {
       }[]
     | null;
   /**
-   * Select media and add text to display this section.
+   * Add media and text for the Nel 2026 section shown below the project.
    */
   spoiler?: {
     image?: (number | null) | Media;
@@ -907,6 +915,8 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   _order?: T;
+  spoilerShowPill?: T;
+  spoilerPillText?: T;
   title?: T;
   description?: T;
   services?: T;

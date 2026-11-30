@@ -82,8 +82,9 @@ colors; the migration does not change other content.
 
 The additive `20261130_104000_projects_ordering` migration adds Payload's
 fractional-order fields for projects and seeds their initial order by creation date.
-Run it against the intended deployment database before starting the updated
-application.
+The `20261130_104100_project_spoiler_pill` migration adds the backend toggle and
+custom label fields for project spoiler pills. Run pending migrations against the
+intended deployment database before starting the updated application.
 
 For production schema changes, create and review a migration:
 

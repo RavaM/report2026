@@ -23,6 +23,9 @@ export function projectToProps(project: Project): ProjectProps {
           author: project.quote.author?.name?.trim() ? project.quote.author : undefined,
         }
       : undefined,
+    spoilerPillText: project.spoilerShowPill
+      ? project.spoilerPillText?.trim() || 'SPOILER 2026'
+      : undefined,
     gallery: (project.gallery ?? []).flatMap((image) =>
       typeof image === 'object' && image !== null && image.url
         ? [

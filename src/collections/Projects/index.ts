@@ -19,6 +19,25 @@ export const Projects: CollectionConfig = {
   },
   fields: [
     {
+      name: 'spoilerShowPill',
+      label: 'Show spoiler pill',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description: 'Display the animated pill above this project.',
+      },
+    },
+    {
+      name: 'spoilerPillText',
+      label: 'Pill text',
+      type: 'text',
+      defaultValue: 'SPOILER 2026',
+      admin: {
+        condition: (_, siblingData) => Boolean(siblingData?.spoilerShowPill),
+        description: 'This text repeats across the pill.',
+      },
+    },
+    {
       name: 'title',
       type: 'text',
       required: true,
@@ -199,7 +218,8 @@ export const Projects: CollectionConfig = {
       label: 'Nel 2026',
       type: 'group',
       admin: {
-        description: 'Select media and add text to display this section.',
+        description:
+          'Add media and text for the Nel 2026 section shown below the project.',
       },
       fields: [
         {
