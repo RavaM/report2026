@@ -3,6 +3,7 @@ import * as videoThumbnails from './20261008_140000_video_thumbnails'
 import * as pageAppearance from './20261130_100000_page_appearance'
 import * as projectsOrdering from './20261130_104000_projects_ordering'
 import * as projectSpoilerPill from './20261130_104100_project_spoiler_pill'
+import * as projectSections from './20261201_130000_project_sections'
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: projectSpoilerPill.up,
     down: projectSpoilerPill.down,
     name: '20261130_104100_project_spoiler_pill',
+  },
+  {
+    up: projectSections.up,
+    down: projectSections.down,
+    name: '20261201_130000_project_sections',
   },
 ]

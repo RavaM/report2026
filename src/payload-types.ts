@@ -501,6 +501,108 @@ export interface Project {
      */
     height?: number | null;
   };
+  /**
+   * Optional continuations shown after the main section, in this order. Drag rows to reorder them. Each section has its own content and colors.
+   */
+  additionalSections?:
+    | {
+        /**
+         * Display the animated pill above this project.
+         */
+        spoilerShowPill?: boolean | null;
+        /**
+         * This text repeats across the pill.
+         */
+        spoilerPillText?: string | null;
+        title: string;
+        description?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        services?: (number | Service)[] | null;
+        /**
+         * Images and videos displayed in this project, in the selected order.
+         */
+        gallery?: (number | Media)[] | null;
+        color: string;
+        textColor: string;
+        /**
+         * The first button is primary. Add a second button if needed.
+         */
+        ctas: {
+          label: string;
+          /**
+           * Supports website URLs, internal paths and mailto: links.
+           */
+          url: string;
+          id?: string | null;
+        }[];
+        /**
+         * Leave the quote text empty to hide this section.
+         */
+        quote?: {
+          /**
+           * Enter the text without quotation marks.
+           */
+          text?: string | null;
+          author?: {
+            name?: string | null;
+            role?: string | null;
+          };
+          /**
+           * Leave empty to use the project background color.
+           */
+          color?: string | null;
+        };
+        statistics?:
+          | {
+              value: number;
+              prefix?: string | null;
+              suffix?: string | null;
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Add media and text for the Nel 2026 section shown below the project.
+         */
+        spoiler?: {
+          image?: (number | null) | Media;
+          text?: {
+            root: {
+              type: string;
+              children: {
+                type: any;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          } | null;
+          width?: number | null;
+          /**
+           * Used when uploaded media has no dimensions, particularly videos.
+           */
+          height?: number | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -958,6 +1060,55 @@ export interface ProjectsSelect<T extends boolean = true> {
         text?: T;
         width?: T;
         height?: T;
+      };
+  additionalSections?:
+    | T
+    | {
+        spoilerShowPill?: T;
+        spoilerPillText?: T;
+        title?: T;
+        description?: T;
+        services?: T;
+        gallery?: T;
+        color?: T;
+        textColor?: T;
+        ctas?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        quote?:
+          | T
+          | {
+              text?: T;
+              author?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                  };
+              color?: T;
+            };
+        statistics?:
+          | T
+          | {
+              value?: T;
+              prefix?: T;
+              suffix?: T;
+              label?: T;
+              id?: T;
+            };
+        spoiler?:
+          | T
+          | {
+              image?: T;
+              text?: T;
+              width?: T;
+              height?: T;
+            };
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

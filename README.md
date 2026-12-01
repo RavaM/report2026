@@ -34,6 +34,15 @@ The previous hardcoded page is preserved unchanged in `src/app/(frontend)/[slug]
 - **Categories**: a taxonomy with nested document support.
 - **Header and Footer**: global navigation and footer configuration.
 
+In **Projects → Additional sections**, add optional continuations and drag rows to
+set their order. Each continuation has the same fields as the main section,
+including its own title, colors, services, gallery, buttons, quote, numbers, and
+spoiler. The original project fields remain the main section; existing entries
+need no content migration. Continuations appear immediately after the main section
+with the report 2025 continuation spacing, before the next project. They share the
+project's draft/published status and version history. Their fields are independent;
+creating or editing a continuation does not copy or synchronize main-section values.
+
 Registered plugins provide SEO fields, nested categories, and form management. The form builder remains configured in the CMS, but the frontend form block has been removed.
 
 Authenticated users can manage content. Public reads of Pages and Projects are limited to published documents. Services, Categories, and Media are publicly readable.
@@ -85,6 +94,18 @@ fractional-order fields for projects and seeds their initial order by creation d
 The `20261130_104100_project_spoiler_pill` migration adds the backend toggle and
 custom label fields for project spoiler pills. Run pending migrations against the
 intended deployment database before starting the updated application.
+
+The additive `20261201_130000_project_sections` migration creates six new tables
+for additional sections, their buttons and statistics, and their version history.
+It does not alter existing tables or rewrite existing project content, media, or
+relationships. Services and gallery uploads use the existing relationship tables.
+Before applying it to a populated deployment database, take a database backup and
+verify the migration on a restored copy: compare existing published projects,
+drafts, galleries, services, and page links, then add, reorder, publish, and restore
+a version of a project with continuations. Run the migration before deploying
+this code. Rolling it back deletes the new sections and their history; keep a
+backup if those contents must be retained. No deployment migration is run by the
+GitHub Actions workflow.
 
 For production schema changes, create and review a migration:
 

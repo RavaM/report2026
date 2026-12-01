@@ -55,6 +55,48 @@ describe('ProjectsList', () => {
     expect(await ProjectsList({ blockType: 'projectsList' })).toEqual([])
   })
 
+  it('renders additional sections in saved order before the next project without changing the original', async () => {
+    const original = project(1)
+    const doc = {
+      ...original,
+      additionalSections: [
+        { ...project(10), id: 'section-b', title: original.title, color: '#012C6D' },
+        { ...project(11), id: 'section-a', title: 'Second continuation', ctas: [] },
+      ],
+    }
+    const before = structuredClone(doc)
+    find.mockResolvedValueOnce({ docs: [doc, project(2)], hasNextPage: false })
+
+    const elements = await ProjectsList({ blockType: 'projectsList' })
+    expect(elements.map((element) => element.props.title)).toEqual([
+      'Project 1',
+      'Project 1',
+      'Second continuation',
+      'Project 2',
+    ])
+    expect(elements.map((element) => Boolean(element.props.isContinue))).toEqual([
+      false,
+      true,
+      true,
+      false,
+    ])
+    expect(elements[1].props.color).toBe('#012C6D')
+    expect(elements[2].props.cta).toBeUndefined()
+    expect(new Set(elements.map((element) => element.props.headingId)).size).toBe(4)
+    expect(doc).toEqual(before)
+  })
+
+  it('keeps projects with an empty sections list as a single main section', async () => {
+    find.mockResolvedValueOnce({
+      docs: [{ ...project(1), additionalSections: [] }],
+      hasNextPage: false,
+    })
+    const elements = await ProjectsList({ blockType: 'projectsList' })
+    expect(elements).toHaveLength(1)
+    expect(elements[0].props).toMatchObject(projectToProps(project(1)))
+    expect(elements[0].props.isContinue).toBeFalsy()
+  })
+
   it('maps populated services and media, skips unresolved IDs, and hides empty quotes', () => {
     const doc: Project = {
       ...project(1),

@@ -47,6 +47,7 @@ export type ProjectProps = Pick<PayloadProject, 'title' | 'color' | 'textColor' 
   galleryCaption?: React.ReactNode
   serviceColor?: string
   spoilerPillText?: string
+  headingId?: string
   isContinue?: boolean
   isLight?: boolean
 }
@@ -75,6 +76,7 @@ export default function Project({
   quote,
   spoiler,
   spoilerPillText,
+  headingId = `project-${title.replace(/\s+/g, '-').toLowerCase()}`,
   color,
   textColor,
   isContinue,
@@ -94,7 +96,7 @@ export default function Project({
         { [styles.hasSpoiler]: spoiler },
       )}
       ref={ref}
-      aria-labelledby={`project-${title.replace(/\s+/g, '-').toLowerCase()}`}
+      aria-labelledby={headingId}
     >
       <div className={styles.box}>
         <div className={styles.wrap}>
@@ -107,11 +109,7 @@ export default function Project({
                 text={spoilerPillText}
               />
             )}
-            <Heading
-              weight={2}
-              className={styles.title}
-              id={`project-${title.replace(/\s+/g, '-').toLowerCase()}`}
-            >
+            <Heading weight={2} className={styles.title} id={headingId}>
               {title}
             </Heading>
             {text &&

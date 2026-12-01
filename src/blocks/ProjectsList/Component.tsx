@@ -27,5 +27,19 @@ export const ProjectsList = async (_props: ProjectsListBlock) => {
     page += 1
   }
 
-  return projects.map((project) => <Project key={project.id} {...projectToProps(project)} />)
+  return projects.flatMap((project) => [
+    <Project
+      key={project.id}
+      {...projectToProps(project)}
+      headingId={`project-${project.id}-main`}
+    />,
+    ...(project.additionalSections ?? []).map((section, index) => (
+      <Project
+        key={`${project.id}-section-${section.id ?? index}`}
+        {...projectToProps(section)}
+        headingId={`project-${project.id}-section-${section.id ?? index}`}
+        isContinue
+      />
+    )),
+  ])
 }

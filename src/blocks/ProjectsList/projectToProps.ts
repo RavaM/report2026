@@ -1,8 +1,13 @@
 import type { ProjectProps } from '@/components/Project/Project'
 import type { Project } from '@/payload-types'
 
-export function projectToProps(project: Project): ProjectProps {
-  const [primary, secondary] = project.ctas
+type ProjectSection = Omit<
+  Project,
+  'id' | 'createdAt' | 'updatedAt' | '_status' | '_order' | 'additionalSections'
+>
+
+export function projectToProps(project: ProjectSection): ProjectProps {
+  const [primary, secondary] = project.ctas ?? []
   const spoiler = project.spoiler
   const media = typeof spoiler?.image === 'object' ? spoiler.image : null
 
