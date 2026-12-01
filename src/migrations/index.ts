@@ -4,6 +4,7 @@ import * as pageAppearance from './20261130_100000_page_appearance'
 import * as projectsOrdering from './20261130_104000_projects_ordering'
 import * as projectSpoilerPill from './20261130_104100_project_spoiler_pill'
 import * as projectSections from './20261201_130000_project_sections'
+import * as projectColorOverrides from './20261201_140000_project_color_overrides'
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: projectSections.up,
     down: projectSections.down,
     name: '20261201_130000_project_sections',
+  },
+  {
+    up: projectColorOverrides.up,
+    down: projectColorOverrides.down,
+    name: '20261201_140000_project_color_overrides',
   },
 ]

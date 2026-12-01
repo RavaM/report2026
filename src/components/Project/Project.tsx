@@ -148,6 +148,8 @@ export default function Project({
                   <Button
                     className={styles.button}
                     href={cta2.url}
+                    color={cta2.buttonColor}
+                    textColor={cta2.buttonTextColor}
                     ghost
                     ariaLabel={cta2.ariaLabel || `${cta2.cta} - ${title}`}
                   >

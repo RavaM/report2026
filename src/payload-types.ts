@@ -439,6 +439,10 @@ export interface Project {
   color: string;
   textColor: string;
   /**
+   * Leave empty to use the section background color.
+   */
+  serviceColor?: string | null;
+  /**
    * The first button is primary. Add a second button if needed.
    */
   ctas: {
@@ -447,6 +451,14 @@ export interface Project {
      * Supports website URLs, internal paths and mailto: links.
      */
     url: string;
+    /**
+     * Leave empty to keep the default color. Sets the background of the first button and the underline of the second.
+     */
+    buttonColor?: string | null;
+    /**
+     * Leave empty to keep the default button text color.
+     */
+    buttonTextColor?: string | null;
     id?: string | null;
   }[];
   /**
@@ -538,6 +550,10 @@ export interface Project {
         color: string;
         textColor: string;
         /**
+         * Leave empty to use the section background color.
+         */
+        serviceColor?: string | null;
+        /**
          * The first button is primary. Add a second button if needed.
          */
         ctas: {
@@ -546,6 +562,14 @@ export interface Project {
            * Supports website URLs, internal paths and mailto: links.
            */
           url: string;
+          /**
+           * Leave empty to keep the default color. Sets the background of the first button and the underline of the second.
+           */
+          buttonColor?: string | null;
+          /**
+           * Leave empty to keep the default button text color.
+           */
+          buttonTextColor?: string | null;
           id?: string | null;
         }[];
         /**
@@ -1025,11 +1049,14 @@ export interface ProjectsSelect<T extends boolean = true> {
   gallery?: T;
   color?: T;
   textColor?: T;
+  serviceColor?: T;
   ctas?:
     | T
     | {
         label?: T;
         url?: T;
+        buttonColor?: T;
+        buttonTextColor?: T;
         id?: T;
       };
   quote?:
@@ -1072,11 +1099,14 @@ export interface ProjectsSelect<T extends boolean = true> {
         gallery?: T;
         color?: T;
         textColor?: T;
+        serviceColor?: T;
         ctas?:
           | T
           | {
               label?: T;
               url?: T;
+              buttonColor?: T;
+              buttonTextColor?: T;
               id?: T;
             };
         quote?:

@@ -1,5 +1,6 @@
 import type { Field } from 'payload'
 import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { colorField } from '@/fields/color'
 
 // Keep the main section and continuations aligned without changing existing field paths.
 export const projectSectionFields = (): Field[] => [
@@ -85,6 +86,18 @@ export const projectSectionFields = (): Field[] => [
     },
   },
   {
+    type: 'collapsible',
+    label: 'Custom colors',
+    admin: { initCollapsed: true },
+    fields: [
+      colorField({
+        name: 'serviceColor',
+        label: 'Services text color',
+        description: 'Leave empty to use the section background color.',
+      }),
+    ],
+  },
+  {
     name: 'ctas',
     label: 'Buttons',
     type: 'array',
@@ -113,6 +126,24 @@ export const projectSectionFields = (): Field[] => [
           placeholder: 'https://…',
           description: 'Supports website URLs, internal paths and mailto: links.',
         },
+      },
+      {
+        type: 'collapsible',
+        label: 'Custom colors',
+        admin: { initCollapsed: true },
+        fields: [
+          colorField({
+            name: 'buttonColor',
+            label: 'Background / underline color',
+            description:
+              'Leave empty to keep the default color. Sets the background of the first button and the underline of the second.',
+          }),
+          colorField({
+            name: 'buttonTextColor',
+            label: 'Button text color',
+            description: 'Leave empty to keep the default button text color.',
+          }),
+        ],
       },
     ],
   },

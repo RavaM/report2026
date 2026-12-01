@@ -1,27 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Payload, SanitizedConfig } from 'payload'
-import type { MigrateUpArgs, PostgresAdapter } from '@payloadcms/db-postgres'
+import type { MigrateUpArgs } from '@payloadcms/db-postgres'
 import { PgDialect } from '@payloadcms/db-postgres/drizzle/pg-core'
 import configPromise from '@/payload.config'
 import { up } from '@/migrations/20261201_130000_project_sections'
-
-// Build the real adapter schema without opening a connection or pushing DDL.
-async function offlineSchema(config: SanitizedConfig) {
-  const payload = {
-    config,
-    logger: console,
-    collections: Object.fromEntries(
-      config.collections.map((collection) => [collection.slug, { config: collection }]),
-    ),
-  } as unknown as Payload
-  const db = config.db.init({ payload }) as PostgresAdapter
-  await db.init?.()
-  return db
-}
+import { offlineSchema, withoutProjectColorOverrides } from '../helpers/projectSchema'
 
 describe('project sections migration', () => {
   it('matches the Payload schema diff and leaves every existing table unchanged', async () => {
-    const config = await configPromise
+    const config = withoutProjectColorOverrides(await configPromise)
     const previousConfig = {
       ...config,
       collections: config.collections.map((collection) =>

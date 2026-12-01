@@ -49,6 +49,15 @@ database field. Drag-and-drop project ordering remains available. Saved personal
 column preferences take precedence: use **Columns** to choose these columns if
 you previously customized the list. Other fields remain available in the selector.
 
+Each project section has an optional **Custom colors → Services text color**
+override. Each **Buttons** row also has **Custom colors**, with background/underline
+and text overrides. These accept six-digit HEX colors and can be cleared to
+restore the existing defaults. The first button uses the section background and
+text colors by default; the second remains transparent with its original black
+text and default underline unless overridden. Its background/underline override
+changes only the underline. These settings are independent for each continuation
+and do not change the page background or spoiler pill colors.
+
 Registered plugins provide SEO fields, nested categories, and form management. The form builder remains configured in the CMS, but the frontend form block has been removed.
 
 Authenticated users can manage content. Public reads of Pages and Projects are limited to published documents. Services, Categories, and Media are publicly readable.
@@ -112,6 +121,13 @@ a version of a project with continuations. Run the migration before deploying
 this code. Rolling it back deletes the new sections and their history; keep a
 backup if those contents must be retained. No deployment migration is run by the
 GitHub Actions workflow.
+
+The additive `20261201_140000_project_color_overrides` migration adds 12 nullable
+color columns across projects, section/button tables, and their version history.
+It does not set defaults or rewrite existing rows. Run it after the project
+sections migration and before deploying this version; verify it on a restored
+backup first. Rolling it back removes only these override columns and their
+values. Existing content keeps its original colors when the overrides are empty.
 
 For production schema changes, create and review a migration:
 

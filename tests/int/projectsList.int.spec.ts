@@ -60,7 +60,14 @@ describe('ProjectsList', () => {
     const doc = {
       ...original,
       additionalSections: [
-        { ...project(10), id: 'section-b', title: original.title, color: '#012C6D' },
+        {
+          ...project(10),
+          id: 'section-b',
+          title: original.title,
+          color: '#012C6D',
+          serviceColor: '#36791B',
+          ctas: [{ label: 'Visit', url: '/section', buttonColor: '#99D212' }],
+        },
         { ...project(11), id: 'section-a', title: 'Second continuation', ctas: [] },
       ],
     }
@@ -81,6 +88,9 @@ describe('ProjectsList', () => {
       false,
     ])
     expect(elements[1].props.color).toBe('#012C6D')
+    expect(elements[1].props.serviceColor).toBe('#36791B')
+    expect(elements[1].props.cta?.buttonColor).toBe('#99D212')
+    expect(elements[0].props.serviceColor).toBeUndefined()
     expect(elements[2].props.cta).toBeUndefined()
     expect(new Set(elements.map((element) => element.props.headingId)).size).toBe(4)
     expect(doc).toEqual(before)

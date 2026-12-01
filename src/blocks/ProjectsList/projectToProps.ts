@@ -6,6 +6,13 @@ type ProjectSection = Omit<
   'id' | 'createdAt' | 'updatedAt' | '_status' | '_order' | 'additionalSections'
 >
 
+const buttonToProps = (button: Project['ctas'][number]) => ({
+  url: button.url,
+  cta: button.label,
+  buttonColor: button.buttonColor || undefined,
+  buttonTextColor: button.buttonTextColor || undefined,
+})
+
 export function projectToProps(project: ProjectSection): ProjectProps {
   const [primary, secondary] = project.ctas ?? []
   const spoiler = project.spoiler
@@ -15,12 +22,13 @@ export function projectToProps(project: ProjectSection): ProjectProps {
     title: project.title,
     color: project.color,
     textColor: project.textColor,
+    serviceColor: project.serviceColor || undefined,
     text: project.description,
     services: (project.services ?? []).flatMap((service) =>
       typeof service === 'object' && service !== null ? [service.title] : [],
     ),
-    cta: primary ? { url: primary.url, cta: primary.label } : undefined,
-    cta2: secondary ? { url: secondary.url, cta: secondary.label } : undefined,
+    cta: primary ? buttonToProps(primary) : undefined,
+    cta2: secondary ? buttonToProps(secondary) : undefined,
     numbers: project.statistics,
     quote: project.quote?.text?.trim()
       ? {
