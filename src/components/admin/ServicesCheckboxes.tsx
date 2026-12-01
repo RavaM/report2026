@@ -36,10 +36,10 @@ const ServicesCheckboxes: RelationshipFieldClientComponent = ({ path, readOnly }
       disabled={readOnly || disabled || formProcessing}
       style={{ border: 0, padding: 0, margin: '0 0 24px' }}
     >
-      <legend style={{ marginBottom: 12 }}>Services</legend>
+      <legend style={{ marginBottom: 12 }}>Servizi</legend>
 
-      {isLoading && <p>Loading services…</p>}
-      {isError && <p role="alert">Could not load services.</p>}
+      {isLoading && <p>Caricamento dei servizi…</p>}
+      {isError && <p role="alert">Impossibile caricare i servizi.</p>}
 
       {!isLoading && !isError && (
         <div
@@ -60,7 +60,7 @@ const ServicesCheckboxes: RelationshipFieldClientComponent = ({ path, readOnly }
             />
           ))}
 
-          {services.length === 0 && <p>Add services in the Services collection.</p>}
+          {services.length === 0 && <p>Aggiungi prima i servizi nella raccolta Services.</p>}
         </div>
       )}
 

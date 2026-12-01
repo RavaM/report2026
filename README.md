@@ -34,7 +34,15 @@ The previous hardcoded page is preserved unchanged in `src/app/(frontend)/[slug]
 - **Categories**: a taxonomy with nested document support.
 - **Header and Footer**: global navigation and footer configuration.
 
-In **Projects → Additional sections**, add optional continuations and drag rows to
+The Projects editor uses two tabs: **Sezione principale** and **Sezioni aggiuntive**.
+Each section opens with **Contenuti** (title, description, services, buttons) and
+**Gallery**. **Aspetto**, **Citazione**, **Numeri**, **Anticipazione “Nel 2026”**, and
+**Pill “Spoiler”** start collapsed. Project field labels and guidance are in Italian;
+optional content and color inheritance are explained next to the relevant fields.
+The tabs and collapsible groups are unnamed layout fields, preserving existing
+data paths, validation, and database schema. This editor change needs no migration.
+
+In **Projects → Sezioni aggiuntive**, add optional continuations and drag rows to
 set their order. Each continuation has the same fields as the main section,
 including its own title, colors, services, gallery, buttons, quote, numbers, and
 spoiler. The original project fields remain the main section; existing entries
@@ -42,6 +50,8 @@ need no content migration. Continuations appear immediately after the main secti
 with the report 2025 continuation spacing, before the next project. They share the
 project's draft/published status and version history. Their fields are independent;
 creating or editing a continuation does not copy or synchronize main-section values.
+Collapsed continuation rows show their title, or “Sezione 1”, “Sezione 2”, etc.
+until a title is entered.
 
 The Projects list defaults to **Title**, **Status**, **Sections**, and **Updated At**.
 Sections counts the main section plus its continuations without storing an extra
@@ -49,8 +59,8 @@ database field. Drag-and-drop project ordering remains available. Saved personal
 column preferences take precedence: use **Columns** to choose these columns if
 you previously customized the list. Other fields remain available in the selector.
 
-Each project section has an optional **Custom colors → Services text color**
-override. Each **Buttons** row also has **Custom colors**, with background/underline
+Each project section has an optional **Aspetto → Colori personalizzati → Colore del testo dei servizi**
+override. Each **Pulsanti** row also has **Colori personalizzati**, with background/underline
 and text overrides. These accept six-digit HEX colors and can be cleared to
 restore the existing defaults. The first button uses the section background and
 text colors by default; the second remains transparent with its original black

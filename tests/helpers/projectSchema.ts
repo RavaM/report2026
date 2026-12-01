@@ -26,6 +26,9 @@ function withoutOverrides<T extends Field | FlattenedField>(fields: T[]): T[] {
     .map((field) => ({
       ...field,
       ...('fields' in field ? { fields: withoutOverrides(field.fields) } : {}),
+      ...(field.type === 'tabs'
+        ? { tabs: field.tabs.map((tab) => ({ ...tab, fields: withoutOverrides(tab.fields) })) }
+        : {}),
       ...('flattenedFields' in field && Array.isArray(field.flattenedFields)
         ? { flattenedFields: withoutOverrides(field.flattenedFields) }
         : {}),

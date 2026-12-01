@@ -19,7 +19,40 @@ export const Projects: CollectionConfig = {
     defaultColumns: ['title', '_status', 'sectionCount', 'updatedAt'],
   },
   fields: [
-    ...projectSectionFields(),
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Sezione principale',
+          admin: {
+            description:
+              'Compila contenuti e gallery. Apri gli altri gruppi per personalizzare l’aspetto o aggiungere elementi facoltativi.',
+          },
+          fields: projectSectionFields(),
+        },
+        {
+          label: 'Sezioni aggiuntive',
+          fields: [
+            {
+              name: 'additionalSections',
+              dbName: 'project_sections',
+              label: 'Sezioni aggiuntive',
+              type: 'array',
+              labels: { singular: 'Sezione', plural: 'Sezioni' },
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Facoltative: vengono mostrate dopo la sezione principale. Trascina le righe per riordinarle. Ogni sezione ha contenuti e colori indipendenti.',
+                components: {
+                  RowLabel: '@/components/admin/ProjectSectionRowLabel',
+                },
+              },
+              fields: projectSectionFields(),
+            },
+          ],
+        },
+      ],
+    },
     {
       name: 'sectionCount',
       label: 'Sections',
@@ -31,22 +64,6 @@ export const Projects: CollectionConfig = {
           Cell: '@/components/admin/ProjectSectionsCell',
         },
       },
-    },
-    {
-      name: 'additionalSections',
-      dbName: 'project_sections',
-      label: 'Additional sections',
-      type: 'array',
-      labels: {
-        singular: 'Section',
-        plural: 'Sections',
-      },
-      admin: {
-        initCollapsed: true,
-        description:
-          'Optional continuations shown after the main section, in this order. Drag rows to reorder them. Each section has its own content and colors.',
-      },
-      fields: projectSectionFields(),
     },
   ],
   hooks: {

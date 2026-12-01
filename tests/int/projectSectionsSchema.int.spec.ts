@@ -39,7 +39,21 @@ describe('project sections migration', () => {
     const execute = vi.fn()
     await up({ db: { execute } } as unknown as MigrateUpArgs)
     const actualSQL = new PgDialect().sqlToQuery(execute.mock.calls[0][0]).sql
-    const normalize = (sql: string) => sql.replace(/\s+/g, ' ').trim()
+    // Editor layout can reorder columns without changing their definitions.
+    // Compare every name, type, default and constraint independently of that order.
+    const normalize = (sql: string) =>
+      sql
+        .replace(
+          /CREATE TABLE ("[^"]+") \(\s*([\s\S]*?)\s*\);/g,
+          (_match, name: string, columns: string) =>
+            `CREATE TABLE ${name} (${columns
+              .split(/,\s*\n/)
+              .map((column) => column.trim())
+              .sort()
+              .join(',')});`,
+        )
+        .replace(/\s+/g, ' ')
+        .trim()
     expect(normalize(actualSQL)).toBe(normalize(statements.join('\n')))
   })
 })

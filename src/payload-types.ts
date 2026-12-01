@@ -407,14 +407,6 @@ export interface FolderInterface {
 export interface Project {
   id: number;
   _order?: string | null;
-  /**
-   * Display the animated pill above this project.
-   */
-  spoilerShowPill?: boolean | null;
-  /**
-   * This text repeats across the pill.
-   */
-  spoilerPillText?: string | null;
   title: string;
   description?: {
     root: {
@@ -433,40 +425,46 @@ export interface Project {
   } | null;
   services?: (number | Service)[] | null;
   /**
-   * Images and videos displayed in this project, in the selected order.
-   */
-  gallery?: (number | Media)[] | null;
-  color: string;
-  textColor: string;
-  /**
-   * Leave empty to use the section background color.
-   */
-  serviceColor?: string | null;
-  /**
-   * The first button is primary. Add a second button if needed.
+   * Il primo pulsante è pieno; il secondo, facoltativo, è un link sottolineato. Trascina le righe per cambiarne l’ordine.
    */
   ctas: {
     label: string;
     /**
-     * Supports website URLs, internal paths and mailto: links.
+     * Puoi usare un indirizzo web, un percorso interno come /contatti o un link email come mailto:info@example.com.
      */
     url: string;
     /**
-     * Leave empty to keep the default color. Sets the background of the first button and the underline of the second.
+     * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
      */
     buttonColor?: string | null;
     /**
-     * Leave empty to keep the default button text color.
+     * Lascia vuoto per mantenere il colore predefinito del testo.
      */
     buttonTextColor?: string | null;
     id?: string | null;
   }[];
   /**
-   * Leave the quote text empty to hide this section.
+   * Immagini e video sono mostrati nell’ordine selezionato. Puoi riordinarli prima di salvare.
+   */
+  gallery?: (number | Media)[] | null;
+  /**
+   * Colora lo sfondo della pagina mentre questa sezione è visibile. Il riquadro dei contenuti resta bianco.
+   */
+  color: string;
+  /**
+   * Colore predefinito per il testo del pulsante principale e della pill Spoiler. Non modifica titolo e descrizione sul riquadro bianco.
+   */
+  textColor: string;
+  /**
+   * Lascia vuoto per usare il colore di sfondo della sezione. Su sfondo chiaro scegli un colore più scuro, leggibile sul riquadro bianco.
+   */
+  serviceColor?: string | null;
+  /**
+   * Facoltativa: lascia vuoto il testo per non mostrare la citazione.
    */
   quote?: {
     /**
-     * Enter the text without quotation marks.
+     * Scrivi il testo senza virgolette: vengono aggiunte automaticamente.
      */
     text?: string | null;
     author?: {
@@ -474,10 +472,13 @@ export interface Project {
       role?: string | null;
     };
     /**
-     * Leave empty to use the project background color.
+     * Lascia vuoto per usare il colore di sfondo della sezione.
      */
     color?: string | null;
   };
+  /**
+   * Facoltative: aggiungi i risultati da evidenziare, ad esempio +300 partecipanti o 25% di crescita.
+   */
   statistics?:
     | {
         value: number;
@@ -488,7 +489,7 @@ export interface Project {
       }[]
     | null;
   /**
-   * Add media and text for the Nel 2026 section shown below the project.
+   * Facoltativa: aggiungi sia un file sia il testo per mostrare l’anticipazione sotto questa sezione.
    */
   spoiler?: {
     image?: (number | null) | Media;
@@ -509,23 +510,23 @@ export interface Project {
     } | null;
     width?: number | null;
     /**
-     * Used when uploaded media has no dimensions, particularly videos.
+     * Dimensioni in pixel, usate solo quando il file non le contiene, ad esempio alcuni video. Di norma puoi lasciare i valori proposti.
      */
     height?: number | null;
   };
   /**
-   * Optional continuations shown after the main section, in this order. Drag rows to reorder them. Each section has its own content and colors.
+   * Mostra la pill animata sopra il titolo di questa sezione.
+   */
+  spoilerShowPill?: boolean | null;
+  /**
+   * Il testo viene ripetuto nella pill animata.
+   */
+  spoilerPillText?: string | null;
+  /**
+   * Facoltative: vengono mostrate dopo la sezione principale. Trascina le righe per riordinarle. Ogni sezione ha contenuti e colori indipendenti.
    */
   additionalSections?:
     | {
-        /**
-         * Display the animated pill above this project.
-         */
-        spoilerShowPill?: boolean | null;
-        /**
-         * This text repeats across the pill.
-         */
-        spoilerPillText?: string | null;
         title: string;
         description?: {
           root: {
@@ -544,40 +545,46 @@ export interface Project {
         } | null;
         services?: (number | Service)[] | null;
         /**
-         * Images and videos displayed in this project, in the selected order.
-         */
-        gallery?: (number | Media)[] | null;
-        color: string;
-        textColor: string;
-        /**
-         * Leave empty to use the section background color.
-         */
-        serviceColor?: string | null;
-        /**
-         * The first button is primary. Add a second button if needed.
+         * Il primo pulsante è pieno; il secondo, facoltativo, è un link sottolineato. Trascina le righe per cambiarne l’ordine.
          */
         ctas: {
           label: string;
           /**
-           * Supports website URLs, internal paths and mailto: links.
+           * Puoi usare un indirizzo web, un percorso interno come /contatti o un link email come mailto:info@example.com.
            */
           url: string;
           /**
-           * Leave empty to keep the default color. Sets the background of the first button and the underline of the second.
+           * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
            */
           buttonColor?: string | null;
           /**
-           * Leave empty to keep the default button text color.
+           * Lascia vuoto per mantenere il colore predefinito del testo.
            */
           buttonTextColor?: string | null;
           id?: string | null;
         }[];
         /**
-         * Leave the quote text empty to hide this section.
+         * Immagini e video sono mostrati nell’ordine selezionato. Puoi riordinarli prima di salvare.
+         */
+        gallery?: (number | Media)[] | null;
+        /**
+         * Colora lo sfondo della pagina mentre questa sezione è visibile. Il riquadro dei contenuti resta bianco.
+         */
+        color: string;
+        /**
+         * Colore predefinito per il testo del pulsante principale e della pill Spoiler. Non modifica titolo e descrizione sul riquadro bianco.
+         */
+        textColor: string;
+        /**
+         * Lascia vuoto per usare il colore di sfondo della sezione. Su sfondo chiaro scegli un colore più scuro, leggibile sul riquadro bianco.
+         */
+        serviceColor?: string | null;
+        /**
+         * Facoltativa: lascia vuoto il testo per non mostrare la citazione.
          */
         quote?: {
           /**
-           * Enter the text without quotation marks.
+           * Scrivi il testo senza virgolette: vengono aggiunte automaticamente.
            */
           text?: string | null;
           author?: {
@@ -585,10 +592,13 @@ export interface Project {
             role?: string | null;
           };
           /**
-           * Leave empty to use the project background color.
+           * Lascia vuoto per usare il colore di sfondo della sezione.
            */
           color?: string | null;
         };
+        /**
+         * Facoltative: aggiungi i risultati da evidenziare, ad esempio +300 partecipanti o 25% di crescita.
+         */
         statistics?:
           | {
               value: number;
@@ -599,7 +609,7 @@ export interface Project {
             }[]
           | null;
         /**
-         * Add media and text for the Nel 2026 section shown below the project.
+         * Facoltativa: aggiungi sia un file sia il testo per mostrare l’anticipazione sotto questa sezione.
          */
         spoiler?: {
           image?: (number | null) | Media;
@@ -620,10 +630,18 @@ export interface Project {
           } | null;
           width?: number | null;
           /**
-           * Used when uploaded media has no dimensions, particularly videos.
+           * Dimensioni in pixel, usate solo quando il file non le contiene, ad esempio alcuni video. Di norma puoi lasciare i valori proposti.
            */
           height?: number | null;
         };
+        /**
+         * Mostra la pill animata sopra il titolo di questa sezione.
+         */
+        spoilerShowPill?: boolean | null;
+        /**
+         * Il testo viene ripetuto nella pill animata.
+         */
+        spoilerPillText?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -1041,15 +1059,9 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   _order?: T;
-  spoilerShowPill?: T;
-  spoilerPillText?: T;
   title?: T;
   description?: T;
   services?: T;
-  gallery?: T;
-  color?: T;
-  textColor?: T;
-  serviceColor?: T;
   ctas?:
     | T
     | {
@@ -1059,6 +1071,10 @@ export interface ProjectsSelect<T extends boolean = true> {
         buttonTextColor?: T;
         id?: T;
       };
+  gallery?: T;
+  color?: T;
+  textColor?: T;
+  serviceColor?: T;
   quote?:
     | T
     | {
@@ -1088,18 +1104,14 @@ export interface ProjectsSelect<T extends boolean = true> {
         width?: T;
         height?: T;
       };
+  spoilerShowPill?: T;
+  spoilerPillText?: T;
   additionalSections?:
     | T
     | {
-        spoilerShowPill?: T;
-        spoilerPillText?: T;
         title?: T;
         description?: T;
         services?: T;
-        gallery?: T;
-        color?: T;
-        textColor?: T;
-        serviceColor?: T;
         ctas?:
           | T
           | {
@@ -1109,6 +1121,10 @@ export interface ProjectsSelect<T extends boolean = true> {
               buttonTextColor?: T;
               id?: T;
             };
+        gallery?: T;
+        color?: T;
+        textColor?: T;
+        serviceColor?: T;
         quote?:
           | T
           | {
@@ -1138,6 +1154,8 @@ export interface ProjectsSelect<T extends boolean = true> {
               width?: T;
               height?: T;
             };
+        spoilerShowPill?: T;
+        spoilerPillText?: T;
         id?: T;
       };
   updatedAt?: T;
