@@ -14,18 +14,28 @@ const PageClient: React.FC<{ backgroundColor?: Page['backgroundColor'] }> = ({
   }, [setHeaderTheme])
 
   useEffect(() => {
-    const root = document.documentElement
-    const previousColor = root.style.getPropertyValue('--page-background')
     const previousBodyColor = document.body.style.backgroundColor
-    const color = backgroundColor || '#5043FC'
+    return () => {
+      document.body.style.backgroundColor = previousBodyColor
+    }
+  }, [])
 
-    root.style.setProperty('--page-background', color)
-    document.body.style.backgroundColor = color
+  useEffect(() => {
+    const previousBodyColor = document.body.style.backgroundColor
+    let colorFrame: number | undefined
+    // Let the opaque pale background paint before starting the CSS transition.
+    const paintFrame = requestAnimationFrame(() => {
+      colorFrame = requestAnimationFrame(() => {
+        // A visible project may already have selected its own background.
+        if (document.body.style.backgroundColor === previousBodyColor) {
+          document.body.style.backgroundColor = backgroundColor || '#5043FC'
+        }
+      })
+    })
 
     return () => {
-      if (previousColor) root.style.setProperty('--page-background', previousColor)
-      else root.style.removeProperty('--page-background')
-      document.body.style.backgroundColor = previousBodyColor
+      cancelAnimationFrame(paintFrame)
+      if (colorFrame !== undefined) cancelAnimationFrame(colorFrame)
     }
   }, [backgroundColor])
 

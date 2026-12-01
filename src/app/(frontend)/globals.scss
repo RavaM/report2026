@@ -10,10 +10,11 @@
 html {
   scroll-behavior: smooth;
   font-size: var(--spacing);
-  background: var(--page-background, #ecfce6);
+  background: #ecfce6;
 }
 
 body {
+  background-color: #ecfce6;
   overflow-x: hidden;
   font-family: var(--font-neue-freigeist), Arial, sans-serif;
   font-size: 18px;
@@ -36,12 +37,9 @@ a {
 
 // Skip link for accessibility
 .skip-link {
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  transform: translateY(calc(-100% - 16px));
-  max-width: calc(100vw - 16px);
-  box-sizing: border-box;
+  position: absolute;
+  top: -100px;
+  left: 0;
   background: #00ff92;
   color: #0a4c50;
   padding: 12px 24px;
@@ -51,7 +49,7 @@ a {
   border-radius: 0 0 4px 0;
 
   &:focus {
-    transform: translateY(0);
+    top: 0;
   }
 }
 

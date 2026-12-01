@@ -87,6 +87,16 @@ text and default underline unless overridden. Its background/underline override
 changes only the underline. These settings are independent for each continuation
 and do not change the page background or spoiler pill colors.
 
+The Outro copyright ends at **2027** for this report, independently of the current
+calendar year. Its starting year is the saved **Copyright → Start year**, or **2026**
+when empty, giving **2026 - 2027** by default. Existing configured starting years
+are preserved.
+
+Browser favicons (`favicon.ico`, 16px and 32px PNGs) and the 180px Apple touch icon
+reuse the year-independent 5A Design artwork from report 2025. The frontend layout
+links to those assets; the Payload template SVG is not linked. Social preview
+images and metadata are configured separately.
+
 Registered plugins provide SEO fields, nested categories, and form management. The form builder remains configured in the CMS, but the frontend form block has been removed.
 
 Authenticated users can manage content. Public reads of Pages and Projects are limited to published documents. Services, Categories, and Media are publicly readable.
@@ -110,6 +120,22 @@ pnpm generate:importmap
 Do not edit `src/payload-types.ts` or the admin import map manually. The Payload development reference is in `.agents/skills/payload/`.
 
 ## Validation
+
+The frontend declares Italian as its document language. Its first keyboard link,
+**Salta al contenuto principale**, becomes visible on focus and targets the main
+landmark (`tabIndex="-1"` keeps the target out of the regular tab sequence).
+Keyboard focus uses a green inner ring and dark outer outline, with the system
+highlight color in forced-colors mode. The skip link retains the report 2025
+positioning and `#main-content` destination. These changes leave media autoplay
+unchanged. Verify Tab/Enter navigation and screen reader behavior in
+a real browser in addition to the automated markup tests.
+
+On reload, the page starts with the report 2025 pale background (`#ECFCE6`) and
+transitions the body to the saved page color over one second after the first paint.
+The root canvas remains pale, avoiding an immediate target-color flash through a
+transparent body. Deferred updates are cancelled on navigation and yield to a
+project color selected during startup. The existing reduced-motion styles still
+apply to this transition.
 
 ```sh
 pnpm exec tsc --noEmit --incremental false

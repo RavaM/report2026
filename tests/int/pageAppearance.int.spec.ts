@@ -1,6 +1,6 @@
 import { createElement } from 'react'
 import { cleanup, render } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Hero } from '@/blocks/Hero/Component'
 import { BackgroundBoundary } from '@/blocks/ProjectsList/BackgroundBoundary'
 import PageClient from '@/app/(frontend)/[slug]/page.client'
@@ -14,11 +14,27 @@ vi.mock('@/providers/HeaderTheme', () => ({
   useHeaderTheme: () => ({ setHeaderTheme: vi.fn() }),
 }))
 
+const pendingFrames = new Map<number, FrameRequestCallback>()
+let frameID = 0
+const paint = () => {
+  const callbacks = [...pendingFrames.values()]
+  pendingFrames.clear()
+  callbacks.forEach((callback) => callback(0))
+}
+
+beforeEach(() => {
+  pendingFrames.clear()
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    pendingFrames.set(++frameID, callback)
+    return frameID
+  })
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => pendingFrames.delete(id))
+})
+
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
   document.body.style.backgroundColor = ''
-  document.documentElement.style.removeProperty('--page-background')
   visibility.inView = false
 })
 
@@ -80,18 +96,51 @@ describe('page appearance', () => {
 
   it('uses the original background when the page has no saved color', () => {
     render(createElement(PageClient, { backgroundColor: null }))
+    expect(document.body.style.backgroundColor).toBe('')
+    paint()
+    expect(document.body.style.backgroundColor).toBe('')
+    paint()
     expect(document.body.style.backgroundColor).toBe('rgb(80, 67, 252)')
   })
 
   it('updates the page background and restores it when leaving the page', () => {
     const { rerender, unmount } = render(createElement(PageClient, { backgroundColor: '#112233' }))
+    paint()
+    paint()
     expect(document.body.style.backgroundColor).toBe('rgb(17, 34, 51)')
-    expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('#112233')
     rerender(createElement(PageClient, { backgroundColor: '#445566' }))
+    // Keep the current color as the transition's starting point.
+    expect(document.body.style.backgroundColor).toBe('rgb(17, 34, 51)')
+    paint()
+    paint()
     expect(document.body.style.backgroundColor).toBe('rgb(68, 85, 102)')
     unmount()
     expect(document.body.style.backgroundColor).toBe('')
-    expect(document.documentElement.style.getPropertyValue('--page-background')).toBe('')
+  })
+
+  it('does not overwrite a project color selected during the initial paint', () => {
+    render(createElement(PageClient, { backgroundColor: '#112233' }))
+    document.body.style.backgroundColor = '#B6050F'
+    paint()
+    paint()
+    expect(document.body.style.backgroundColor).toBe('rgb(182, 5, 15)')
+  })
+
+  it('cancels the deferred background when leaving before it is painted', () => {
+    const { unmount } = render(createElement(PageClient, { backgroundColor: '#112233' }))
+    paint()
+    unmount()
+    expect(pendingFrames.size).toBe(0)
+    paint()
+    expect(document.body.style.backgroundColor).toBe('')
+  })
+
+  it('cancels stale colors if the page color changes before the first paint', () => {
+    const { rerender } = render(createElement(PageClient, { backgroundColor: '#112233' }))
+    rerender(createElement(PageClient, { backgroundColor: '#445566' }))
+    paint()
+    paint()
+    expect(document.body.style.backgroundColor).toBe('rgb(68, 85, 102)')
   })
 
   it('restores the configured background after leaving the project list', () => {
