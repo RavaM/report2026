@@ -36,7 +36,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     <article className="pt-16 pb-24">
       <PageClient backgroundColor={page.backgroundColor} />
       {draft && <LivePreviewListener />}
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <RenderBlocks
           blocks={page.layout}
           contentClassName={styles.body}

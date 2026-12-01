@@ -36,9 +36,12 @@ a {
 
 // Skip link for accessibility
 .skip-link {
-  position: absolute;
-  top: -100px;
-  left: 0;
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  transform: translateY(calc(-100% - 16px));
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
   background: #00ff92;
   color: #0a4c50;
   padding: 12px 24px;
@@ -48,14 +51,23 @@ a {
   border-radius: 0 0 4px 0;
 
   &:focus {
-    top: 0;
+    transform: translateY(0);
   }
 }
 
 // Improved focus styles for accessibility
 :focus-visible {
-  outline: 3px solid #00ff92;
-  outline-offset: 2px;
+  outline: 3px solid #111;
+  outline-offset: 3px;
+  // Preserve the inner ring even when a component adds a hover shadow.
+  box-shadow: 0 0 0 3px #00ff92 !important;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+    box-shadow: none !important;
+  }
 }
 
 // Respect reduced motion preferences
