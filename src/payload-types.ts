@@ -267,7 +267,7 @@ export interface OutroBlock {
   } | null;
   copyright?: {
     /**
-     * The current year is appended automatically when it is later than this year.
+     * Anno iniziale del copyright (2026 se vuoto). L’anno finale di questo report è fisso a 2027.
      */
     startYear?: number | null;
     company?: string | null;

@@ -74,8 +74,8 @@ export default function Outro({
     setImages(media)
   }, [originalMedia, shuffleGallery])
 
-  const currentYear = new Date().getFullYear()
-  const startYear = copyright?.startYear ?? currentYear
+  const startYear = copyright?.startYear ?? 2026
+  const endYear = 2027
 
   return (
     <motion.div id="outro">
@@ -252,7 +252,7 @@ export default function Outro({
             {copyright?.company && (
               <p>
                 © {startYear}
-                {currentYear > startYear ? ` - ${currentYear}` : ''}{' '}
+                {endYear > startYear ? ` - ${endYear}` : ''}{' '}
                 {copyright.url ? (
                   <a href={copyright.url}>{copyright.company}</a>
                 ) : (
