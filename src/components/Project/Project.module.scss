@@ -97,7 +97,8 @@
   strong {
     color: #111;
   }
-  a:hover {
+  a:hover,
+  a:focus-visible {
     text-decoration: underline;
     text-decoration-color: #00ff92;
     text-decoration-thickness: 2px;

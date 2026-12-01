@@ -121,6 +121,9 @@ Do not edit `src/payload-types.ts` or the admin import map manually. The Payload
 
 ## Validation
 
+Gallery credit links and footer links expose the same visual treatment on keyboard
+focus as on mouse hover, alongside the global focus indicator.
+
 The frontend declares Italian as its document language. Its first keyboard link,
 **Salta al contenuto principale**, becomes visible on focus and targets the main
 landmark (`tabIndex="-1"` keeps the target out of the regular tab sequence).

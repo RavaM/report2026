@@ -107,7 +107,8 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
   }
-  a:hover {
+  a:hover,
+  a:focus-visible {
     color: #00ff92;
   }
 }
