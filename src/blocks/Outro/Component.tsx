@@ -80,7 +80,12 @@ export default function Outro({
   return (
     <motion.div id="outro">
       <div className={styles.section}>
-        <div className={classnames(styles.logo, { [styles.animate]: inView })} ref={ref}>
+        <div
+          className={classnames(styles.logo, { [styles.animate]: inView })}
+          ref={ref}
+          role="img"
+          aria-label="Dal 2026 al 2027"
+        >
           <svg
             className={styles.start}
             xmlns="http://www.w3.org/2000/svg"
@@ -88,8 +93,8 @@ export default function Outro({
             height="616"
             fill="none"
             viewBox="0 0 1034 616"
-            role="img"
-            aria-label="Anno 2026"
+            aria-hidden="true"
+            focusable="false"
           >
             <path
               fill="url(#a)"
@@ -146,8 +151,8 @@ export default function Outro({
             height="616"
             fill="none"
             viewBox="0 0 400 616"
-            role="img"
-            aria-label="Numero 6"
+            aria-hidden="true"
+            focusable="false"
           >
             <path
               fill="url(#a)"
@@ -175,8 +180,8 @@ export default function Outro({
             height="616"
             fill="none"
             viewBox="0 0 400 616"
-            role="img"
-            aria-label="Numero 7"
+            aria-hidden="true"
+            focusable="false"
           >
             <path
               fill="#BFEBFD"

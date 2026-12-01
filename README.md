@@ -124,6 +124,9 @@ Do not edit `src/payload-types.ts` or the admin import map manually. The Payload
 Gallery credit links and footer links expose the same visual treatment on keyboard
 focus as on mouse hover, alongside the global focus indicator.
 
+The Outro year artwork has one accessible name, **Dal 2026 al 2027**. Its individual
+SVG pieces are decorative and hidden from assistive technology; the animation is unchanged.
+
 The frontend declares Italian as its document language. Its first keyboard link,
 **Salta al contenuto principale**, becomes visible on focus and targets the main
 landmark (`tabIndex="-1"` keeps the target out of the regular tab sequence).
