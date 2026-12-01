@@ -12,6 +12,7 @@ import RichText from '@/components/RichText'
 import Media from '@/components/Media'
 import Quote from './Quote'
 import Numbers from './Numbers'
+import ProjectGallery from './ProjectGallery'
 import type { Media as PayloadMedia, Project as PayloadProject, Service } from '@/payload-types'
 
 type ProjectCTA = Pick<NonNullable<PayloadProject['ctas']>[number], 'url'> & {
@@ -163,17 +164,7 @@ export default function Project({
             )}
           </div>
           <div className={styles.gallery}>
-            <div className={styles.galleryMedia}>
-              {gallery.map((image, index) => (
-                <Media
-                  className={styles.image}
-                  key={index}
-                  {...image}
-                  alt={image.alt || title}
-                  preserveVideoAspectRatioOnDesktop
-                />
-              ))}
-            </div>
+            <ProjectGallery title={title} items={gallery} />
             {galleryCaption &&
               (isPayloadRichText(galleryCaption) ? (
                 <RichText

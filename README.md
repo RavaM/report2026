@@ -127,6 +127,11 @@ focus as on mouse hover, alongside the global focus indicator.
 The Outro year artwork has one accessible name, **Dal 2026 al 2027**. Its individual
 SVG pieces are decorative and hidden from assistive technology; the animation is unchanged.
 
+Project media galleries are named **Gallery di [section title]**. They enter the Tab
+sequence only while horizontal overflow exists, allowing native keyboard scrolling
+without extra tab stops for desktop columns. Resizing and loaded media dimensions
+update this behavior; captions remain outside the scrolling group.
+
 The frontend declares Italian as its document language. Its first keyboard link,
 **Salta al contenuto principale**, becomes visible on focus and targets the main
 landmark (`tabIndex="-1"` keeps the target out of the regular tab sequence).
