@@ -5,6 +5,9 @@ import * as projectsOrdering from './20261130_104000_projects_ordering'
 import * as projectSpoilerPill from './20261130_104100_project_spoiler_pill'
 import * as projectSections from './20261201_130000_project_sections'
 import * as projectColorOverrides from './20261201_140000_project_color_overrides'
+import * as projectGalleryCaption from './20261201_160000_project_gallery_caption'
+import * as projectSpoilerTextTheme from './20261201_170000_project_spoiler_text_theme'
+import * as projectSpoilerDarkDefault from './20261201_180000_project_spoiler_dark_default'
 
 export const migrations = [
   {
@@ -41,5 +44,20 @@ export const migrations = [
     up: projectColorOverrides.up,
     down: projectColorOverrides.down,
     name: '20261201_140000_project_color_overrides',
+  },
+  {
+    up: projectGalleryCaption.up,
+    down: projectGalleryCaption.down,
+    name: '20261201_160000_project_gallery_caption',
+  },
+  {
+    up: projectSpoilerTextTheme.up,
+    down: projectSpoilerTextTheme.down,
+    name: '20261201_170000_project_spoiler_text_theme',
+  },
+  {
+    up: projectSpoilerDarkDefault.up,
+    down: projectSpoilerDarkDefault.down,
+    name: '20261201_180000_project_spoiler_dark_default',
   },
 ]

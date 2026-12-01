@@ -14,8 +14,8 @@ import Quote from './Quote'
 import Numbers from './Numbers'
 import type { Media as PayloadMedia, Project as PayloadProject, Service } from '@/payload-types'
 
-type ProjectCTA = Pick<PayloadProject['ctas'][number], 'url'> & {
-  cta: PayloadProject['ctas'][number]['label']
+type ProjectCTA = Pick<NonNullable<PayloadProject['ctas']>[number], 'url'> & {
+  cta: NonNullable<PayloadProject['ctas']>[number]['label']
   buttonColor?: string
   buttonTextColor?: string
   ariaLabel?: string
@@ -26,6 +26,7 @@ type ProjectMedia = {
   width: NonNullable<PayloadMedia['width']>
   height: NonNullable<PayloadMedia['height']>
   type: 'image' | 'video'
+  alt?: string
 }
 
 type ProjectSpoiler = {
@@ -34,6 +35,8 @@ type ProjectSpoiler = {
   width?: ProjectMedia['width']
   height?: ProjectMedia['height']
   type?: ProjectMedia['type']
+  alt?: string
+  textTheme?: NonNullable<PayloadProject['spoiler']>['textTheme']
 }
 
 export type ProjectProps = Pick<PayloadProject, 'title' | 'color' | 'textColor' | 'quote'> & {
@@ -44,7 +47,7 @@ export type ProjectProps = Pick<PayloadProject, 'title' | 'color' | 'textColor' 
   cta2?: ProjectCTA
   spoiler?: ProjectSpoiler
   gallery?: ProjectMedia[]
-  galleryCaption?: React.ReactNode
+  galleryCaption?: PayloadProject['galleryCaption'] | React.ReactNode
   serviceColor?: string
   spoilerPillText?: string
   headingId?: string
@@ -160,22 +163,41 @@ export default function Project({
             )}
           </div>
           <div className={styles.gallery}>
-            {gallery.map((image, index) => (
-              <Media
-                className={styles.image}
-                key={index}
-                {...image}
-                alt={title}
-                preserveVideoAspectRatioOnDesktop
-              />
-            ))}
-            {galleryCaption && <p className={styles.galleryCaption}>{galleryCaption}</p>}
+            <div className={styles.galleryMedia}>
+              {gallery.map((image, index) => (
+                <Media
+                  className={styles.image}
+                  key={index}
+                  {...image}
+                  alt={image.alt || title}
+                  preserveVideoAspectRatioOnDesktop
+                />
+              ))}
+            </div>
+            {galleryCaption &&
+              (isPayloadRichText(galleryCaption) ? (
+                <RichText
+                  className={styles.galleryCaption}
+                  data={galleryCaption}
+                  enableLinkStyles={false}
+                  enableGutter={false}
+                  enableProse={false}
+                />
+              ) : (
+                <div className={styles.galleryCaption}>{galleryCaption}</div>
+              ))}
           </div>
         </div>
         {quote && <Quote {...quote} color={quote.color || color} />}
         {numbers && numbers.length > 0 && <Numbers numbers={numbers} />}
       </div>
-      {spoiler && <Spoiler {...spoiler} title={title} dark={isLight} />}
+      {spoiler && (
+        <Spoiler
+          {...spoiler}
+          title={title}
+          dark={spoiler.textTheme ? spoiler.textTheme === 'dark' : (isLight ?? true)}
+        />
+      )}
     </section>
   )
 }
@@ -184,6 +206,7 @@ const Spoiler = ({
   image,
   text,
   title,
+  alt,
   dark,
   width = 500,
   height = 400,
@@ -202,14 +225,14 @@ const Spoiler = ({
         <Media
           className={styles.image}
           url={image}
-          alt={title}
+          alt={alt || title}
           width={width}
           height={height}
           type={type}
         />
         <div className={styles.text}>
           <span className={styles.line} />
-          <p className={styles.caption}>Nel 2026</p>
+          <p className={styles.caption}>Nel 2027</p>
           {isPayloadRichText(text) ? (
             <RichText
               className={styles.copy}

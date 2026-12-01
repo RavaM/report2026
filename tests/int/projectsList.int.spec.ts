@@ -57,6 +57,22 @@ describe('ProjectsList', () => {
 
   it('renders additional sections in saved order before the next project without changing the original', async () => {
     const original = project(1)
+    const caption = {
+      root: {
+        type: 'root',
+        version: 1,
+        direction: null,
+        format: '' as const,
+        indent: 0,
+        children: [
+          {
+            type: 'paragraph',
+            version: 1,
+            children: [{ type: 'text', version: 1, text: 'Crediti della sezione' }],
+          },
+        ],
+      },
+    }
     const doc = {
       ...original,
       additionalSections: [
@@ -66,6 +82,7 @@ describe('ProjectsList', () => {
           title: original.title,
           color: '#012C6D',
           serviceColor: '#36791B',
+          galleryCaption: caption,
           ctas: [{ label: 'Visit', url: '/section', buttonColor: '#99D212' }],
         },
         { ...project(11), id: 'section-a', title: 'Second continuation', ctas: [] },
@@ -89,6 +106,8 @@ describe('ProjectsList', () => {
     ])
     expect(elements[1].props.color).toBe('#012C6D')
     expect(elements[1].props.serviceColor).toBe('#36791B')
+    expect(elements[1].props.galleryCaption).toEqual(caption)
+    expect(elements[0].props.galleryCaption).toBeUndefined()
     expect(elements[1].props.cta?.buttonColor).toBe('#99D212')
     expect(elements[0].props.serviceColor).toBeUndefined()
     expect(elements[2].props.cta).toBeUndefined()
@@ -147,6 +166,7 @@ describe('ProjectsList', () => {
     })
     expect(props.spoiler).toEqual({
       image: '/spoiler.mp4',
+      textTheme: 'dark',
       type: 'video',
       text,
       width: 700,

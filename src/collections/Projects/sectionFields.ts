@@ -41,16 +41,15 @@ export const projectSectionFields = (): Field[] => [
         name: 'ctas',
         label: 'Pulsanti',
         type: 'array',
-        minRows: 1,
+        minRows: 0,
         maxRows: 2,
-        required: true,
         labels: {
           singular: 'Pulsante',
           plural: 'Pulsanti',
         },
         admin: {
           description:
-            'Il primo pulsante è pieno; il secondo, facoltativo, è un link sottolineato. Trascina le righe per cambiarne l’ordine.',
+            'Facoltativi: puoi aggiungere fino a due pulsanti. Il primo è pieno, il secondo è un link sottolineato. Trascina le righe per cambiarne l’ordine.',
         },
         fields: [
           {
@@ -106,6 +105,18 @@ export const projectSectionFields = (): Field[] => [
         admin: {
           description:
             'Immagini e video sono mostrati nell’ordine selezionato. Puoi riordinarli prima di salvare.',
+        },
+      },
+      {
+        name: 'galleryCaption',
+        label: 'Didascalia della gallery — facoltativa',
+        type: 'richText',
+        editor: lexicalEditor({
+          features: ({ rootFeatures }) => [...rootFeatures, FixedToolbarFeature()],
+        }),
+        admin: {
+          description:
+            'Testo mostrato sotto l’intera gallery, ad esempio crediti o approfondimenti. Puoi inserire grassetto e link. Lascia vuoto per non mostrarlo.',
         },
       },
     ],
@@ -269,7 +280,7 @@ export const projectSectionFields = (): Field[] => [
   },
   {
     type: 'collapsible',
-    label: 'Anticipazione “Nel 2026” — facoltativa',
+    label: 'Anticipazione “Nel 2027” — facoltativa',
     admin: { initCollapsed: true },
     fields: [
       {
@@ -294,6 +305,20 @@ export const projectSectionFields = (): Field[] => [
             editor: lexicalEditor({
               features: ({ rootFeatures }) => [...rootFeatures, FixedToolbarFeature()],
             }),
+          },
+          {
+            name: 'textTheme',
+            label: 'Colore del testo dell’anticipazione',
+            type: 'select',
+            defaultValue: 'dark',
+            options: [
+              { label: 'Chiaro — per sfondi scuri', value: 'light' },
+              { label: 'Scuro — predefinito, per sfondi chiari', value: 'dark' },
+            ],
+            admin: {
+              description:
+                'Il testo è scuro per impostazione predefinita. Scegli Chiaro se lo sfondo esterno è scuro. Si applica anche al titolo “Nel 2027”.',
+            },
           },
           {
             name: 'width',

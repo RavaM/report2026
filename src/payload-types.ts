@@ -425,28 +425,48 @@ export interface Project {
   } | null;
   services?: (number | Service)[] | null;
   /**
-   * Il primo pulsante è pieno; il secondo, facoltativo, è un link sottolineato. Trascina le righe per cambiarne l’ordine.
+   * Facoltativi: puoi aggiungere fino a due pulsanti. Il primo è pieno, il secondo è un link sottolineato. Trascina le righe per cambiarne l’ordine.
    */
-  ctas: {
-    label: string;
-    /**
-     * Puoi usare un indirizzo web, un percorso interno come /contatti o un link email come mailto:info@example.com.
-     */
-    url: string;
-    /**
-     * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
-     */
-    buttonColor?: string | null;
-    /**
-     * Lascia vuoto per mantenere il colore predefinito del testo.
-     */
-    buttonTextColor?: string | null;
-    id?: string | null;
-  }[];
+  ctas?:
+    | {
+        label: string;
+        /**
+         * Puoi usare un indirizzo web, un percorso interno come /contatti o un link email come mailto:info@example.com.
+         */
+        url: string;
+        /**
+         * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
+         */
+        buttonColor?: string | null;
+        /**
+         * Lascia vuoto per mantenere il colore predefinito del testo.
+         */
+        buttonTextColor?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Immagini e video sono mostrati nell’ordine selezionato. Puoi riordinarli prima di salvare.
    */
   gallery?: (number | Media)[] | null;
+  /**
+   * Testo mostrato sotto l’intera gallery, ad esempio crediti o approfondimenti. Puoi inserire grassetto e link. Lascia vuoto per non mostrarlo.
+   */
+  galleryCaption?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   /**
    * Colora lo sfondo della pagina mentre questa sezione è visibile. Il riquadro dei contenuti resta bianco.
    */
@@ -508,6 +528,10 @@ export interface Project {
       };
       [k: string]: unknown;
     } | null;
+    /**
+     * Il testo è scuro per impostazione predefinita. Scegli Chiaro se lo sfondo esterno è scuro. Si applica anche al titolo “Nel 2027”.
+     */
+    textTheme?: ('light' | 'dark') | null;
     width?: number | null;
     /**
      * Dimensioni in pixel, usate solo quando il file non le contiene, ad esempio alcuni video. Di norma puoi lasciare i valori proposti.
@@ -545,28 +569,48 @@ export interface Project {
         } | null;
         services?: (number | Service)[] | null;
         /**
-         * Il primo pulsante è pieno; il secondo, facoltativo, è un link sottolineato. Trascina le righe per cambiarne l’ordine.
+         * Facoltativi: puoi aggiungere fino a due pulsanti. Il primo è pieno, il secondo è un link sottolineato. Trascina le righe per cambiarne l’ordine.
          */
-        ctas: {
-          label: string;
-          /**
-           * Puoi usare un indirizzo web, un percorso interno come /contatti o un link email come mailto:info@example.com.
-           */
-          url: string;
-          /**
-           * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
-           */
-          buttonColor?: string | null;
-          /**
-           * Lascia vuoto per mantenere il colore predefinito del testo.
-           */
-          buttonTextColor?: string | null;
-          id?: string | null;
-        }[];
+        ctas?:
+          | {
+              label: string;
+              /**
+               * Puoi usare un indirizzo web, un percorso interno come /contatti o un link email come mailto:info@example.com.
+               */
+              url: string;
+              /**
+               * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
+               */
+              buttonColor?: string | null;
+              /**
+               * Lascia vuoto per mantenere il colore predefinito del testo.
+               */
+              buttonTextColor?: string | null;
+              id?: string | null;
+            }[]
+          | null;
         /**
          * Immagini e video sono mostrati nell’ordine selezionato. Puoi riordinarli prima di salvare.
          */
         gallery?: (number | Media)[] | null;
+        /**
+         * Testo mostrato sotto l’intera gallery, ad esempio crediti o approfondimenti. Puoi inserire grassetto e link. Lascia vuoto per non mostrarlo.
+         */
+        galleryCaption?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
         /**
          * Colora lo sfondo della pagina mentre questa sezione è visibile. Il riquadro dei contenuti resta bianco.
          */
@@ -628,6 +672,10 @@ export interface Project {
             };
             [k: string]: unknown;
           } | null;
+          /**
+           * Il testo è scuro per impostazione predefinita. Scegli Chiaro se lo sfondo esterno è scuro. Si applica anche al titolo “Nel 2027”.
+           */
+          textTheme?: ('light' | 'dark') | null;
           width?: number | null;
           /**
            * Dimensioni in pixel, usate solo quando il file non le contiene, ad esempio alcuni video. Di norma puoi lasciare i valori proposti.
@@ -1072,6 +1120,7 @@ export interface ProjectsSelect<T extends boolean = true> {
         id?: T;
       };
   gallery?: T;
+  galleryCaption?: T;
   color?: T;
   textColor?: T;
   serviceColor?: T;
@@ -1101,6 +1150,7 @@ export interface ProjectsSelect<T extends boolean = true> {
     | {
         image?: T;
         text?: T;
+        textTheme?: T;
         width?: T;
         height?: T;
       };
@@ -1122,6 +1172,7 @@ export interface ProjectsSelect<T extends boolean = true> {
               id?: T;
             };
         gallery?: T;
+        galleryCaption?: T;
         color?: T;
         textColor?: T;
         serviceColor?: T;
@@ -1151,6 +1202,7 @@ export interface ProjectsSelect<T extends boolean = true> {
           | {
               image?: T;
               text?: T;
+              textTheme?: T;
               width?: T;
               height?: T;
             };

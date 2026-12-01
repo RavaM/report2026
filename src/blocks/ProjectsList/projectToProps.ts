@@ -1,12 +1,13 @@
 import type { ProjectProps } from '@/components/Project/Project'
 import type { Project } from '@/payload-types'
+import { hasText } from '@payloadcms/richtext-lexical/shared'
 
 type ProjectSection = Omit<
   Project,
   'id' | 'createdAt' | 'updatedAt' | '_status' | '_order' | 'additionalSections'
 >
 
-const buttonToProps = (button: Project['ctas'][number]) => ({
+const buttonToProps = (button: NonNullable<Project['ctas']>[number]) => ({
   url: button.url,
   cta: button.label,
   buttonColor: button.buttonColor || undefined,
@@ -24,6 +25,7 @@ export function projectToProps(project: ProjectSection): ProjectProps {
     textColor: project.textColor,
     serviceColor: project.serviceColor || undefined,
     text: project.description,
+    galleryCaption: hasText(project.galleryCaption) ? project.galleryCaption : undefined,
     services: (project.services ?? []).flatMap((service) =>
       typeof service === 'object' && service !== null ? [service.title] : [],
     ),
@@ -44,6 +46,7 @@ export function projectToProps(project: ProjectSection): ProjectProps {
         ? [
             {
               url: image.url,
+              alt: image.alt?.trim() || undefined,
               width: image.width ?? 800,
               height: image.height ?? 600,
               type: image.mimeType?.startsWith('video/') ? ('video' as const) : ('image' as const),
@@ -55,6 +58,8 @@ export function projectToProps(project: ProjectSection): ProjectProps {
       media?.url && spoiler?.text
         ? {
             image: media.url,
+            alt: media.alt?.trim() || undefined,
+            textTheme: spoiler.textTheme ?? 'dark',
             text: spoiler.text,
             type: media.mimeType?.startsWith('video/') ? 'video' : 'image',
             width: media.width ?? spoiler.width ?? 500,

@@ -3,11 +3,17 @@ import type { MigrateUpArgs } from '@payloadcms/db-postgres'
 import { PgDialect } from '@payloadcms/db-postgres/drizzle/pg-core'
 import configPromise from '@/payload.config'
 import { up } from '@/migrations/20261201_130000_project_sections'
-import { offlineSchema, withoutProjectColorOverrides } from '../helpers/projectSchema'
+import {
+  offlineSchema,
+  withoutProjectColorOverrides,
+  withoutProjectFields,
+} from '../helpers/projectSchema'
 
 describe('project sections migration', () => {
   it('matches the Payload schema diff and leaves every existing table unchanged', async () => {
-    const config = withoutProjectColorOverrides(await configPromise)
+    const config = withoutProjectColorOverrides(
+      withoutProjectFields(await configPromise, ['galleryCaption', 'textTheme']),
+    )
     const previousConfig = {
       ...config,
       collections: config.collections.map((collection) =>

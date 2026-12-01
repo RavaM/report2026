@@ -10,6 +10,7 @@ import {
 } from '@payloadcms/richtext-lexical/react'
 
 import { cn } from '@/utilities/ui'
+import styles from './RichText.module.scss'
 
 type NodeTypes = DefaultNodeTypes
 
@@ -30,16 +31,25 @@ type Props = {
   data: DefaultTypedEditorState
   enableGutter?: boolean
   enableProse?: boolean
+  enableLinkStyles?: boolean
 } & React.HTMLAttributes<HTMLDivElement>
 
 export default function RichText(props: Props) {
-  const { className, enableProse = true, enableGutter = true, ...rest } = props
+  const {
+    className,
+    enableProse = true,
+    enableGutter = true,
+    enableLinkStyles = true,
+    ...rest
+  } = props
   return (
     <ConvertRichText
       converters={jsxConverters}
       className={cn(
+        styles.text,
         'payload-richtext',
         {
+          [styles.reportLinks]: enableLinkStyles,
           container: enableGutter,
           'max-w-none': !enableGutter,
           'mx-auto prose md:prose-md dark:prose-invert': enableProse,

@@ -3,11 +3,15 @@ import type { MigrateUpArgs } from '@payloadcms/db-postgres'
 import { PgDialect } from '@payloadcms/db-postgres/drizzle/pg-core'
 import configPromise from '@/payload.config'
 import { up } from '@/migrations/20261201_140000_project_color_overrides'
-import { offlineSchema, withoutProjectColorOverrides } from '../helpers/projectSchema'
+import {
+  offlineSchema,
+  withoutProjectColorOverrides,
+  withoutProjectFields,
+} from '../helpers/projectSchema'
 
 describe('project color migration', () => {
   it('only adds nullable columns and matches the current Payload schema', async () => {
-    const config = await configPromise
+    const config = withoutProjectFields(await configPromise, ['galleryCaption', 'textTheme'])
     const before = await offlineSchema(withoutProjectColorOverrides(config))
     const after = await offlineSchema(config)
     const { generateDrizzleJson, generateMigration } = after.requireDrizzleKit()

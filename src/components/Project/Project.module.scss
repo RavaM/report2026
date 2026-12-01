@@ -44,6 +44,13 @@
 }
 
 .gallery {
+  @include mixins.laptop() {
+    grid-column: span 3;
+    min-width: 0;
+  }
+}
+
+.galleryMedia {
   display: flex;
   flex-direction: row;
   gap: 16px;
@@ -61,7 +68,6 @@
     flex-direction: column;
     margin: 0;
     padding: 0;
-    grid-column: span 3;
     gap: 16px;
   }
   .image {
@@ -79,6 +85,10 @@
   line-height: 1.4;
   color: #6b7280;
   margin: 1em 0 0;
+
+  p + p {
+    margin-top: 0.5em;
+  }
 
   @include mixins.laptop() {
     font-size: 17px;

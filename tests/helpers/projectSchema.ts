@@ -15,38 +15,37 @@ export async function offlineSchema(config: SanitizedConfig) {
   return db
 }
 
-function withoutOverrides<T extends Field | FlattenedField>(fields: T[]): T[] {
+function withoutFields<T extends Field | FlattenedField>(fields: T[], names: string[]): T[] {
   return fields
-    .filter(
-      (field) =>
-        !(
-          'name' in field && ['serviceColor', 'buttonColor', 'buttonTextColor'].includes(field.name)
-        ),
-    )
+    .filter((field) => !('name' in field && names.includes(field.name)))
     .map((field) => ({
       ...field,
-      ...('fields' in field ? { fields: withoutOverrides(field.fields) } : {}),
+      ...('fields' in field ? { fields: withoutFields(field.fields, names) } : {}),
       ...(field.type === 'tabs'
-        ? { tabs: field.tabs.map((tab) => ({ ...tab, fields: withoutOverrides(tab.fields) })) }
+        ? { tabs: field.tabs.map((tab) => ({ ...tab, fields: withoutFields(tab.fields, names) })) }
         : {}),
       ...('flattenedFields' in field && Array.isArray(field.flattenedFields)
-        ? { flattenedFields: withoutOverrides(field.flattenedFields) }
+        ? { flattenedFields: withoutFields(field.flattenedFields, names) }
         : {}),
     }))
 }
 
-// Reconstruct the schema before color overrides for historical migration tests.
-export function withoutProjectColorOverrides(config: SanitizedConfig): SanitizedConfig {
+// Reconstruct earlier project schemas for historical migration tests.
+export function withoutProjectFields(config: SanitizedConfig, names: string[]): SanitizedConfig {
   return {
     ...config,
     collections: config.collections.map((collection) =>
       collection.slug === 'projects'
         ? {
             ...collection,
-            fields: withoutOverrides(collection.fields),
-            flattenedFields: withoutOverrides(collection.flattenedFields),
+            fields: withoutFields(collection.fields, names),
+            flattenedFields: withoutFields(collection.flattenedFields, names),
           }
         : collection,
     ),
   }
+}
+
+export function withoutProjectColorOverrides(config: SanitizedConfig): SanitizedConfig {
+  return withoutProjectFields(config, ['serviceColor', 'buttonColor', 'buttonTextColor'])
 }

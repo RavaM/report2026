@@ -36,7 +36,7 @@ The previous hardcoded page is preserved unchanged in `src/app/(frontend)/[slug]
 
 The Projects editor uses two tabs: **Sezione principale** and **Sezioni aggiuntive**.
 Each section opens with **Contenuti** (title, description, services, buttons) and
-**Gallery**. **Aspetto**, **Citazione**, **Numeri**, **Anticipazione “Nel 2026”**, and
+**Gallery**. **Aspetto**, **Citazione**, **Numeri**, **Anticipazione “Nel 2027”**, and
 **Pill “Spoiler”** start collapsed. Project field labels and guidance are in Italian;
 optional content and color inheritance are explained next to the relevant fields.
 The tabs and collapsible groups are unnamed layout fields, preserving existing
@@ -52,6 +52,25 @@ project's draft/published status and version history. Their fields are independe
 creating or editing a continuation does not copy or synchronize main-section values.
 Collapsed continuation rows show their title, or “Sezione 1”, “Sezione 2”, etc.
 until a title is entered.
+
+In each section's **Gallery** group, **Didascalia della gallery — facoltativa**
+accepts formatted text and links, for example illustration credits. It appears
+below the whole gallery on desktop and below the horizontal media strip on mobile.
+Missing or cleared captions are omitted. As in report 2025, caption links are dark
+and gain a green underline only on hover, with no automatic bold weight. Other
+RichText links, including Intro and spoiler links, keep the report 2025 semibold
+weight and permanent green underline. No content needs to be reformatted in the
+editor. Spoiler rich text supports external links, email links, and same-page
+anchors such as `#outro`.
+
+**Pulsanti** is optional in both main sections and continuations (zero to two
+buttons). Each added button still requires its label and URL. Gallery and spoiler
+media use the uploaded Media record's `alt` text, falling back to the section title
+when it is missing or blank; no duplicate description field is needed in Projects.
+In **Anticipazione “Nel 2027”**, choose **Colore del testo dell’anticipazione**:
+**Scuro** is the default for new or unset themes; explicitly select **Chiaro** for
+dark backgrounds. Saved light/dark choices are preserved. “Nel 2027” remains fixed
+in the frontend template.
 
 The Projects list defaults to **Title**, **Status**, **Sections**, and **Updated At**.
 Sections counts the main section plus its continuations without storing an extra
@@ -138,6 +157,26 @@ It does not set defaults or rewrite existing rows. Run it after the project
 sections migration and before deploying this version; verify it on a restored
 backup first. Rolling it back removes only these override columns and their
 values. Existing content keeps its original colors when the overrides are empty.
+
+The additive `20261201_160000_project_gallery_caption` migration adds four nullable
+JSON columns for gallery captions in projects, additional sections, and both
+version tables. It does not rewrite existing content or relationships. Apply it
+after the earlier project migrations and before deploying this version, testing
+on a restored backup first. Rolling it back removes the captions and their history
+from those columns. No deployment migration is run automatically by this change.
+
+The additive `20261201_170000_project_spoiler_text_theme` migration adds four
+light/dark enum types and four optional theme columns, covering main sections,
+continuations, and their version history. It preserves the previous light text
+as the default. Apply it after the earlier project migrations, checking a restored
+backup first. Rollback removes only the theme columns and their enum types.
+Making buttons optional and using existing Media alt text require no data migration.
+
+The `20261201_180000_project_spoiler_dark_default` migration changes only the four
+theme column defaults to dark. It follows the initial theme migration and does
+not update existing rows or overwrite saved choices. Frontend rendering also
+defaults missing/null themes to dark. Rollback restores the previous light column
+defaults without changing existing values. Apply pending migrations before deploying.
 
 For production schema changes, create and review a migration:
 
