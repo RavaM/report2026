@@ -43,6 +43,12 @@ with the report 2025 continuation spacing, before the next project. They share t
 project's draft/published status and version history. Their fields are independent;
 creating or editing a continuation does not copy or synchronize main-section values.
 
+The Projects list defaults to **Title**, **Status**, **Sections**, and **Updated At**.
+Sections counts the main section plus its continuations without storing an extra
+database field. Drag-and-drop project ordering remains available. Saved personal
+column preferences take precedence: use **Columns** to choose these columns if
+you previously customized the list. Other fields remain available in the selector.
+
 Registered plugins provide SEO fields, nested categories, and form management. The form builder remains configured in the CMS, but the frontend form block has been removed.
 
 Authenticated users can manage content. Public reads of Pages and Projects are limited to published documents. Services, Categories, and Media are publicly readable.

@@ -16,9 +16,22 @@ export const Projects: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
+    defaultColumns: ['title', '_status', 'sectionCount', 'updatedAt'],
   },
   fields: [
     ...projectSectionFields(),
+    {
+      name: 'sectionCount',
+      label: 'Sections',
+      type: 'ui',
+      admin: {
+        disableListColumn: false,
+        condition: () => false,
+        components: {
+          Cell: '@/components/admin/ProjectSectionsCell',
+        },
+      },
+    },
     {
       name: 'additionalSections',
       dbName: 'project_sections',
