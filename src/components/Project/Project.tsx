@@ -44,6 +44,7 @@ export type ProjectProps = Pick<PayloadProject, 'title' | 'color' | 'textColor' 
   text?: PayloadProject['description'] | React.ReactNode
   services?: Service['title'][]
   numbers?: PayloadProject['statistics']
+  buttons?: ProjectCTA[]
   cta?: ProjectCTA
   cta2?: ProjectCTA
   spoiler?: ProjectSpoiler
@@ -74,6 +75,7 @@ export default function Project({
   serviceColor,
   cta,
   cta2,
+  buttons = [cta, cta2].filter((button): button is ProjectCTA => Boolean(button)),
   gallery = [],
   galleryCaption,
   numbers,
@@ -137,29 +139,21 @@ export default function Project({
                 ))}
               </p>
             )}
-            {cta && (
+            {buttons.length > 0 && (
               <div className={styles.buttons}>
-                <Button
-                  className={styles.button}
-                  href={cta.url}
-                  color={cta.buttonColor || color}
-                  textColor={cta.buttonTextColor || textColor}
-                  ariaLabel={cta.ariaLabel || `${cta.cta} - ${title}`}
-                >
-                  {cta.cta}
-                </Button>
-                {cta2 && (
+                {buttons.map((button, index) => (
                   <Button
+                    key={index}
                     className={styles.button}
-                    href={cta2.url}
-                    color={cta2.buttonColor}
-                    textColor={cta2.buttonTextColor}
-                    ghost
-                    ariaLabel={cta2.ariaLabel || `${cta2.cta} - ${title}`}
+                    href={button.url}
+                    color={button.buttonColor || (index === 0 ? color : undefined)}
+                    textColor={button.buttonTextColor || (index === 0 ? textColor : undefined)}
+                    ghost={index > 0}
+                    ariaLabel={button.ariaLabel || `${button.cta} - ${title}`}
                   >
-                    {cta2.cta}
+                    {button.cta}
                   </Button>
-                )}
+                ))}
               </div>
             )}
           </div>

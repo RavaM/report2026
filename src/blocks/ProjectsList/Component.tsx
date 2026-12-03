@@ -36,7 +36,7 @@ export const ProjectsList = async (_props: ProjectsListBlock) => {
     ...(project.additionalSections ?? []).map((section, index) => (
       <Project
         key={`${project.id}-section-${section.id ?? index}`}
-        {...projectToProps(section)}
+        {...projectToProps(section, project)}
         headingId={`project-${project.id}-section-${section.id ?? index}`}
         isContinue
       />

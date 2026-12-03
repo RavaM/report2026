@@ -425,7 +425,7 @@ export interface Project {
   } | null;
   services?: (number | Service)[] | null;
   /**
-   * Facoltativi: puoi aggiungere fino a due pulsanti. Il primo è pieno, il secondo è un link sottolineato. Trascina le righe per cambiarne l’ordine.
+   * Facoltativi: aggiungi tutti i pulsanti che desideri. Il primo è pieno, i successivi sono ghost (link sottolineati). Trascina le righe per cambiarne l’ordine.
    */
   ctas?:
     | {
@@ -435,7 +435,7 @@ export interface Project {
          */
         url: string;
         /**
-         * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
+         * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura dei successivi.
          */
         buttonColor?: string | null;
         /**
@@ -547,7 +547,7 @@ export interface Project {
    */
   spoilerPillText?: string | null;
   /**
-   * Facoltative: vengono mostrate dopo la sezione principale. Trascina le righe per riordinarle. Ogni sezione ha contenuti e colori indipendenti.
+   * Facoltative: vengono mostrate dopo la sezione principale. Trascina le righe per riordinarle. Ogni sezione eredita i colori e gli stili dei pulsanti dalla sezione principale.
    */
   additionalSections?:
     | {
@@ -569,7 +569,7 @@ export interface Project {
         } | null;
         services?: (number | Service)[] | null;
         /**
-         * Facoltativi: puoi aggiungere fino a due pulsanti. Il primo è pieno, il secondo è un link sottolineato. Trascina le righe per cambiarne l’ordine.
+         * Facoltativi: aggiungi tutti i pulsanti che desideri. Il primo è pieno, i successivi sono ghost (link sottolineati). Trascina le righe per cambiarne l’ordine.
          */
         ctas?:
           | {
@@ -579,7 +579,7 @@ export interface Project {
                */
               url: string;
               /**
-               * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.
+               * Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura dei successivi.
                */
               buttonColor?: string | null;
               /**

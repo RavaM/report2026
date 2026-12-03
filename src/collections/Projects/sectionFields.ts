@@ -3,7 +3,7 @@ import { FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical
 import { colorField } from '@/fields/color'
 
 // Unnamed layout fields preserve the stored paths of the main section and continuations.
-export const projectSectionFields = (): Field[] => [
+export const projectSectionFields = ({ inheritAppearance = false } = {}): Field[] => [
   {
     type: 'collapsible',
     label: 'Contenuti',
@@ -42,14 +42,13 @@ export const projectSectionFields = (): Field[] => [
         label: 'Pulsanti',
         type: 'array',
         minRows: 0,
-        maxRows: 2,
         labels: {
           singular: 'Pulsante',
           plural: 'Pulsanti',
         },
         admin: {
           description:
-            'Facoltativi: puoi aggiungere fino a due pulsanti. Il primo è pieno, il secondo è un link sottolineato. Trascina le righe per cambiarne l’ordine.',
+            'Facoltativi: aggiungi tutti i pulsanti che desideri. Il primo è pieno, i successivi sono ghost (link sottolineati). Trascina le righe per cambiarne l’ordine.',
         },
         fields: [
           {
@@ -72,13 +71,13 @@ export const projectSectionFields = (): Field[] => [
           {
             type: 'collapsible',
             label: 'Colori personalizzati',
-            admin: { initCollapsed: true },
+            admin: { initCollapsed: true, condition: () => !inheritAppearance },
             fields: [
               colorField({
                 name: 'buttonColor',
                 label: 'Colore di sfondo / sottolineatura',
                 description:
-                  'Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura del secondo.',
+                  'Lascia vuoto per mantenere il colore predefinito. Cambia lo sfondo del primo pulsante o la sottolineatura dei successivi.',
               }),
               colorField({
                 name: 'buttonTextColor',
@@ -124,7 +123,7 @@ export const projectSectionFields = (): Field[] => [
   {
     type: 'collapsible',
     label: 'Aspetto',
-    admin: { initCollapsed: true },
+    admin: { initCollapsed: true, condition: () => !inheritAppearance },
     fields: [
       {
         name: 'color',

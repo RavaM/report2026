@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { validations } from 'payload'
+import { projectSectionFields } from '@/collections/Projects/sectionFields'
 import configPromise from '@/payload.config'
 import Project from '@/components/Project'
 import styles from '@/components/Project/Project.module.scss'
@@ -35,6 +36,32 @@ const base = { title: 'Progetto', color: '#E9F5D9', textColor: '#202123', ctas: 
 const media = { id: 1, url: '/image.jpg', createdAt: '', updatedAt: '' }
 
 describe('project editorial options', () => {
+  it.each([false, true])(
+    'shows appearance controls only for the main section (inherited: %s)',
+    (inheritAppearance) => {
+      const fields = projectSectionFields({ inheritAppearance })
+      const appearance = fields.find(
+        (field) => field.type === 'collapsible' && field.label === 'Aspetto',
+      )!
+      const content = fields.find(
+        (field) => field.type === 'collapsible' && field.label === 'Contenuti',
+      )!
+      if (content.type !== 'collapsible') throw new Error('Missing content panel')
+      const buttons = content.fields.find((field) => 'name' in field && field.name === 'ctas')!
+      if (buttons.type !== 'array') throw new Error('Missing buttons')
+      const colors = buttons.fields.find((field) => field.type === 'collapsible')!
+      for (const panel of [appearance, colors]) {
+        expect(
+          panel.admin?.condition?.(
+            {},
+            {},
+            { user: null, blockData: {}, operation: 'update', path: [] },
+          ),
+        ).toBe(!inheritAppearance)
+      }
+    },
+  )
+
   it('also defaults to dark spoiler text for callers without CMS mapping', () => {
     const { getByText } = render(
       createElement(Project, {
@@ -84,7 +111,7 @@ describe('project editorial options', () => {
     expect(getByRole('img', { name: 'Anteprima del nuovo sito' })).toBeDefined()
   })
 
-  it('accepts zero to two buttons in both main sections and continuations, retaining required row fields', async () => {
+  it('accepts any number of buttons in both main sections and continuations, retaining required row fields', async () => {
     const config = await configPromise
     const projects = config.collections.find((collection) => collection.slug === 'projects')!
     const sections = projects.flattenedFields.find((field) => field.name === 'additionalSections')!
@@ -95,7 +122,7 @@ describe('project editorial options', () => {
       const options = { ...buttons, req: { t: (key: string) => key } } as unknown as Parameters<
         typeof validations.array
       >[1]
-      for (const count of [0, 1, 2]) {
+      for (const count of [0, 1, 2, 3, 10, 50]) {
         expect(
           await validations.array(
             Array.from({ length: count }, () => ({})),
@@ -103,7 +130,6 @@ describe('project editorial options', () => {
           ),
         ).toBe(true)
       }
-      expect(await validations.array([{}, {}, {}], options)).not.toBe(true)
       for (const name of ['label', 'url']) {
         const field = buttons.flattenedFields.find((field) => field.name === name)
         if (field?.type !== 'text')

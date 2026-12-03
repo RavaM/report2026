@@ -14,23 +14,39 @@ const buttonToProps = (button: NonNullable<Project['ctas']>[number]) => ({
   buttonTextColor: button.buttonTextColor || undefined,
 })
 
-export function projectToProps(project: ProjectSection): ProjectProps {
-  const [primary, secondary] = project.ctas ?? []
+export function projectToProps(
+  project: ProjectSection,
+  mainSection?: ProjectSection,
+): ProjectProps {
+  const appearance = mainSection ?? project
+  const buttons = (project.ctas ?? []).map((button, index) => {
+    // Extra ghost buttons reuse the main section's secondary style when no matching row exists.
+    const style = mainSection
+      ? (mainSection.ctas?.[index] ?? (index > 0 ? mainSection.ctas?.[1] : undefined))
+      : button
+    return {
+      ...buttonToProps(button),
+      buttonColor: style?.buttonColor || undefined,
+      buttonTextColor: style?.buttonTextColor || undefined,
+    }
+  })
+  const [primary, secondary] = buttons
   const spoiler = project.spoiler
   const media = typeof spoiler?.image === 'object' ? spoiler.image : null
 
   return {
     title: project.title,
-    color: project.color,
-    textColor: project.textColor,
-    serviceColor: project.serviceColor || undefined,
+    color: appearance.color,
+    textColor: appearance.textColor,
+    serviceColor: appearance.serviceColor || undefined,
     text: project.description,
     galleryCaption: hasText(project.galleryCaption) ? project.galleryCaption : undefined,
     services: (project.services ?? []).flatMap((service) =>
       typeof service === 'object' && service !== null ? [service.title] : [],
     ),
-    cta: primary ? buttonToProps(primary) : undefined,
-    cta2: secondary ? buttonToProps(secondary) : undefined,
+    buttons,
+    cta: primary,
+    cta2: secondary,
     numbers: project.statistics,
     quote: project.quote?.text?.trim()
       ? {

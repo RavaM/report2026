@@ -42,12 +42,12 @@ export const Projects: CollectionConfig = {
               admin: {
                 initCollapsed: true,
                 description:
-                  'Facoltative: vengono mostrate dopo la sezione principale. Trascina le righe per riordinarle. Ogni sezione ha contenuti e colori indipendenti.',
+                  'Facoltative: vengono mostrate dopo la sezione principale. Trascina le righe per riordinarle. Ogni sezione eredita i colori e gli stili dei pulsanti dalla sezione principale.',
                 components: {
                   RowLabel: '@/components/admin/ProjectSectionRowLabel',
                 },
               },
-              fields: projectSectionFields(),
+              fields: projectSectionFields({ inheritAppearance: true }),
             },
           ],
         },
