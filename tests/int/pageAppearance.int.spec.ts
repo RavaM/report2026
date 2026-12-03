@@ -1,10 +1,14 @@
 import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Hero } from '@/blocks/Hero/Component'
 import { BackgroundBoundary } from '@/blocks/ProjectsList/BackgroundBoundary'
 import PageClient from '@/app/(frontend)/[slug]/page.client'
 import { colorField } from '@/fields/color'
+import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { Pages } from '@/collections/Pages'
+import { Hero as HeroConfig } from '@/blocks/Hero/config'
 
 const visibility = vi.hoisted(() => ({ inView: false }))
 vi.mock('react-intersection-observer', () => ({
@@ -39,6 +43,87 @@ afterEach(() => {
 })
 
 describe('page appearance', () => {
+  it('places the page gradient and both background controls in Appearance', () => {
+    const tabs = Pages.fields.find((field) => field.type === 'tabs')!
+    if (tabs.type !== 'tabs') throw new Error('Missing tabs')
+    const appearance = tabs.tabs.find((tab) => tab.label === 'Appearance')!
+    expect(appearance.fields.map((field) => ('label' in field ? field.label : undefined))).toEqual([
+      'Background',
+      '2026 gradient',
+    ])
+    const names = appearance.fields.flatMap((group) => {
+      if (group.type !== 'collapsible') throw new Error('Expected an appearance section')
+      const row = group.fields[0]
+      if (row.type !== 'row') throw new Error('Expected paired color controls')
+      return row.fields.map((field) => ('name' in field ? field.name : undefined))
+    })
+    expect(names).toEqual([
+      'initialBackgroundColor',
+      'backgroundColor',
+      'yearColorStart',
+      'yearColorEnd',
+    ])
+    const legacyRow = HeroConfig.fields.find((field) => field.type === 'row')!
+    expect(
+      legacyRow.admin?.condition?.(
+        {},
+        {},
+        { user: null, blockData: {}, operation: 'update', path: [] },
+      ),
+    ).toBe(false)
+  })
+
+  it('uses page gradient colors for Hero blocks and preserves legacy block colors when unset', () => {
+    const blocks = [
+      { blockType: 'hero' as const, yearColorStart: '#112233', yearColorEnd: '#445566' },
+    ]
+    const { container, rerender } = render(
+      createElement(RenderBlocks, {
+        blocks,
+        yearColorStart: '#ABCDEF',
+        yearColorEnd: '#FEDCBA',
+      }),
+    )
+    expect(container.querySelector('stop')?.getAttribute('stop-color')).toBe('#ABCDEF')
+    expect(container.querySelector('stop[offset="1"]')?.getAttribute('stop-color')).toBe('#FEDCBA')
+    rerender(createElement(RenderBlocks, { blocks, yearColorStart: null, yearColorEnd: '' }))
+    expect(container.querySelector('stop')?.getAttribute('stop-color')).toBe('#112233')
+    expect(container.querySelector('stop[offset="1"]')?.getAttribute('stop-color')).toBe('#445566')
+  })
+
+  it('paints the configured initial background before transitioning and restores it on unmount', () => {
+    const previousStyle = document.createElement('style')
+    previousStyle.textContent = 'html { --page-initial-bg: #AABBCC; }'
+    document.head.append(previousStyle)
+    const { unmount } = render(
+      createElement(PageClient, {
+        initialBackgroundColor: '#112233',
+        backgroundColor: '#445566',
+      }),
+    )
+    expect(
+      getComputedStyle(document.documentElement).getPropertyValue('--page-initial-bg').trim(),
+    ).toBe('#112233')
+    expect(document.body.style.backgroundColor).toBe('')
+    paint()
+    expect(document.body.style.backgroundColor).toBe('')
+    paint()
+    expect(document.body.style.backgroundColor).toBe('rgb(68, 85, 102)')
+    unmount()
+    expect(
+      getComputedStyle(document.documentElement).getPropertyValue('--page-initial-bg').trim(),
+    ).toBe('#AABBCC')
+    previousStyle.remove()
+  })
+
+  it('includes the starting color in server markup and rejects invalid CSS values', () => {
+    const markup = (initialBackgroundColor: string | null) =>
+      renderToStaticMarkup(createElement(PageClient, { initialBackgroundColor }))
+    expect(markup('#112233')).toContain('html { --page-initial-bg: #112233; }')
+    expect(markup(null)).toContain('html { --page-initial-bg: #ECFCE6; }')
+    expect(markup('red; } body { display: none')).toContain('html { --page-initial-bg: #ECFCE6; }')
+  })
+
   it('accepts optional six-digit HEX colors and rejects invalid CSS values', async () => {
     const field = colorField({
       name: 'backgroundColor',

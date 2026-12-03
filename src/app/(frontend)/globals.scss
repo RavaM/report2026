@@ -10,11 +10,11 @@
 html {
   scroll-behavior: smooth;
   font-size: var(--spacing);
-  background: #ecfce6;
+  background: var(--page-initial-bg, #ecfce6);
 }
 
 body {
-  background-color: #ecfce6;
+  background-color: var(--page-initial-bg, #ecfce6);
   overflow-x: hidden;
   font-family: var(--font-neue-freigeist), Arial, sans-serif;
   font-size: 18px;

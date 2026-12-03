@@ -79,11 +79,56 @@ export const Pages: CollectionConfig<'pages'> = {
         {
           label: 'Appearance',
           fields: [
-            colorField({
-              name: 'backgroundColor',
-              label: 'Page background color',
-              defaultValue: '#5043FC',
-            }),
+            {
+              type: 'collapsible',
+              label: 'Background',
+              admin: { initCollapsed: false },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    colorField({
+                      name: 'initialBackgroundColor',
+                      label: 'Initial color',
+                      defaultValue: '#ECFCE6',
+                      description:
+                        'Shown before the background transition. Leave empty to use #ECFCE6.',
+                    }),
+                    colorField({
+                      name: 'backgroundColor',
+                      label: 'Final color',
+                      defaultValue: '#5043FC',
+                      description:
+                        'The page background after the transition. Leave empty to use #5043FC.',
+                    }),
+                  ],
+                },
+              ],
+            },
+            {
+              type: 'collapsible',
+              label: '2026 gradient',
+              admin: { initCollapsed: false },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    colorField({
+                      name: 'yearColorStart',
+                      label: 'Start color',
+                      description:
+                        'Leave empty to keep the existing Hero color, or #BFEBFD for a new Hero.',
+                    }),
+                    colorField({
+                      name: 'yearColorEnd',
+                      label: 'End color',
+                      description:
+                        'Leave empty to keep the existing Hero color, or #D3CFFD for a new Hero.',
+                    }),
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

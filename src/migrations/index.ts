@@ -9,6 +9,8 @@ import * as projectGalleryCaption from './20261201_160000_project_gallery_captio
 import * as projectSpoilerTextTheme from './20261201_170000_project_spoiler_text_theme'
 import * as projectSpoilerDarkDefault from './20261201_180000_project_spoiler_dark_default'
 
+import * as pageAppearanceControls from './20261203_120000_page_appearance_controls'
+
 export const migrations = [
   {
     up: vercelBlob.up,
@@ -59,5 +61,10 @@ export const migrations = [
     up: projectSpoilerDarkDefault.up,
     down: projectSpoilerDarkDefault.down,
     name: '20261201_180000_project_spoiler_dark_default',
+  },
+  {
+    up: pageAppearanceControls.up,
+    down: pageAppearanceControls.down,
+    name: '20261203_120000_page_appearance_controls',
   },
 ]

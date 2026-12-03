@@ -11,6 +11,8 @@ export const Hero: Block = {
     },
     {
       type: 'row',
+      // Retain saved colors as fallbacks; page Appearance now owns these controls.
+      admin: { condition: () => false },
       fields: [
         colorField({
           name: 'yearColorStart',

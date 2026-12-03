@@ -146,9 +146,21 @@ export interface Page {
   title: string;
   layout: (HeroBlock | IntroBlock | ProjectsListBlock | OutroBlock)[];
   /**
-   * Leave empty to use #5043FC.
+   * Shown before the background transition. Leave empty to use #ECFCE6.
+   */
+  initialBackgroundColor?: string | null;
+  /**
+   * The page background after the transition. Leave empty to use #5043FC.
    */
   backgroundColor?: string | null;
+  /**
+   * Leave empty to keep the existing Hero color, or #BFEBFD for a new Hero.
+   */
+  yearColorStart?: string | null;
+  /**
+   * Leave empty to keep the existing Hero color, or #D3CFFD for a new Hero.
+   */
+  yearColorEnd?: string | null;
   meta?: {
     title?: string | null;
     /**
@@ -930,7 +942,10 @@ export interface PagesSelect<T extends boolean = true> {
         projectsList?: T | ProjectsListBlockSelect<T>;
         outro?: T | OutroBlockSelect<T>;
       };
+  initialBackgroundColor?: T;
   backgroundColor?: T;
+  yearColorStart?: T;
+  yearColorEnd?: T;
   meta?:
     | T
     | {
